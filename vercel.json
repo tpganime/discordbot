@@ -147,7 +147,47 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/(commands|updates|status|features|about|contact|insider|insider-program|fd|kaito|rosewood|qlynk|invite/.*|join/.*)",
+      "source": "/commands",
+      "destination": "/commands.html"
+    },
+    {
+      "source": "/updates",
+      "destination": "/updates.html"
+    },
+    {
+      "source": "/status",
+      "destination": "/status.html"
+    },
+    {
+      "source": "/insider",
+      "destination": "/insider.html"
+    },
+    {
+      "source": "/insider-program",
+      "destination": "/insider.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/(features|fd|kaito|rosewood|qlynk|invite/.*|join/.*)",
       "destination": "/index.html"
     }
   ]

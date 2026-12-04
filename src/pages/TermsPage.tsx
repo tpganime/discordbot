@@ -23,7 +23,10 @@ import {
   SUPPORT_EMAIL, 
   SUPPORT_SERVER_URL, 
   LEGAL_ENTITY_NAME, 
-  BUSINESS_NAME 
+  BUSINESS_NAME,
+  OFFICIAL_PHONE,
+  PHYSICAL_ADDRESS,
+  DOCS_REFUND_URL
 } from '../constants';
 
 export const TermsPage = () => {
@@ -66,7 +69,7 @@ export const TermsPage = () => {
                 Terms of Service
               </Typography>
               <p className="text-sm text-white/50 tracking-tight">
-                Effective &amp; Last Updated: August 15, 2026 • Official Merchant: <strong>{LEGAL_ENTITY_NAME}</strong>
+                Effective Date: December 7, 2026 • Last Updated: December 7, 2026 • Official Merchant: <strong>{LEGAL_ENTITY_NAME}</strong>
               </p>
             </div>
 
@@ -93,10 +96,11 @@ export const TermsPage = () => {
 
               <section className="space-y-3">
                 <Typography variant="h4" weight="bold" className="text-blue-400 flex items-center gap-2 text-lg">
-                  <CreditCard className="w-5 h-5" /> 3. Payment Processing &amp; No-Refund Policy
+                  <CreditCard className="w-5 h-5" /> 3. Payment Processing, Cancellations &amp; Refund Policy
                 </Typography>
                 <Typography variant="p" className="text-white/70">
-                  All subscription and digital licensing transactions are processed through <strong>Cashfree Payments India</strong>. Due to the digital nature of SaaS features and immediate electronic provisioning upon order completion, <strong>we do not provide refunds once a purchase has been completed</strong>. Users may cancel upcoming renewals at any time via the Web Dashboard before the start of the next billing cycle.
+                  Domestic INR subscriptions (Starter Plan at ₹79/month and Pro Server Plan at ₹149/month — currently marked <strong>Coming Soon / Payment Gateway in Review</strong>) are configured for RBI-authorized payment gateway partners (<strong>Razorpay Software Private Limited</strong> and <strong>Cashfree Payments India Private Limited</strong>), while international USD subscriptions ($3/mo Starter, $5/mo Pro) are billed through <strong>Patreon</strong>. Subscriptions fulfill digitally in under 5 minutes with zero physical courier shipping. Approved refunds for duplicate billing, non-delivery within 24 hours, or gateway payment discrepancies are settled within <strong>5–7 business days</strong> back to the original payment method per our{' '}
+                  <a href={DOCS_REFUND_URL} className="text-blue-400 underline">Refund &amp; Cancellation Policy</a>. Users may cancel upcoming renewals anytime prior to the next billing date without penalty.
                 </Typography>
               </section>
 
@@ -154,13 +158,13 @@ export const TermsPage = () => {
                   <Scale className="w-5 h-5" /> 9. Governing Law &amp; Jurisdiction
                 </Typography>
                 <Typography variant="p" className="text-white/70">
-                  These Terms of Service shall be governed by and construed in accordance with the laws of <strong>India</strong>. Any legal disputes or claims arising out of these Terms or use of the services shall be subject to the exclusive jurisdiction of the courts located in Delhi NCR, India.
+                  These Terms of Service shall be governed by and construed in accordance with the laws of <strong>India</strong>. Any legal disputes or claims arising out of these Terms or use of the services shall be subject to the exclusive jurisdiction of the competent courts located in <strong>Gujarat, India</strong>.
                 </Typography>
               </section>
 
               <section className="space-y-3">
                 <Typography variant="h4" weight="bold" className="text-blue-400 flex items-center gap-2 text-lg">
-                  <AlertTriangle className="w-5 h-5" /> 9. Limitation of Liability
+                  <AlertTriangle className="w-5 h-5" /> 10. Limitation of Liability
                 </Typography>
                 <Typography variant="p" className="text-white/70">
                   Fusion Bot and the Dashboard are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis. Under no circumstances shall <strong>{LEGAL_ENTITY_NAME}</strong>, FUSIONHUB TEAM, or its developers be held liable for any indirect or consequential damages resulting from server downtime, data loss, misconfiguration, or Discord API outages.
@@ -169,10 +173,12 @@ export const TermsPage = () => {
 
               <section className="space-y-3 pt-6 border-t border-white/10">
                 <Typography variant="h4" weight="bold" className="text-blue-400 flex items-center gap-2 text-lg">
-                  <Mail className="w-5 h-5" /> 10. Legal Representative &amp; Support Contact
+                  <Mail className="w-5 h-5" /> 11. Legal Representative &amp; Support Contact
                 </Typography>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
                   <p className="text-white/80"><strong>Merchant Legal Entity:</strong> {LEGAL_ENTITY_NAME} ({BUSINESS_NAME})</p>
+                  <p className="text-white/80"><strong>Operating Address:</strong> {PHYSICAL_ADDRESS}</p>
+                  <p className="text-white/80"><strong>Official Phone:</strong> <a href="tel:+917383718802" className="text-blue-400 hover:underline">{OFFICIAL_PHONE}</a></p>
                   <p className="text-white/80"><strong>Official Support Email:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="text-blue-400 hover:underline">{SUPPORT_EMAIL}</a></p>
                   <p className="text-white/80"><strong>Discord Support Community:</strong> <a href={SUPPORT_SERVER_URL} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">{SUPPORT_SERVER_URL}</a></p>
                 </div>

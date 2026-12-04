@@ -13,6 +13,8 @@ import { TermsPage } from './pages/TermsPage';
 import { UpdatesPage } from './pages/UpdatesPage';
 import { StatusPage } from './pages/StatusPage';
 import { InsiderPage } from './pages/InsiderPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { CustomCursor } from './components/CustomCursor';
 import { ComparisonTable } from './components/ComparisonTable';
 import { FAQSection } from './components/FAQSection';
@@ -135,6 +137,11 @@ const App = () => {
             <Route path="/commands" element={<CommandsPage />} />
             <Route path="/updates" element={<UpdatesPage />} />
             <Route path="/status" element={<StatusPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact-us" element={<ContactPage />} />
+            <Route path="/support" element={<ContactPage />} />
             <Route path="/privacy" element={<ExternalRedirect to={DOCS_PRIVACY_URL} />} />
             <Route path="/privacy-policy" element={<ExternalRedirect to={DOCS_PRIVACY_URL} />} />
             <Route path="/terms" element={<ExternalRedirect to={DOCS_TERMS_URL} />} />

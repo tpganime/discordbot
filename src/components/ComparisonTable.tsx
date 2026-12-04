@@ -143,6 +143,61 @@ export const ComparisonTable = () => {
             </tbody>
           </table>
         </div>
+
+        {/* Transparent Subscription Plans Table for Razorpay / Cashfree Merchant Compliance */}
+        <div className="mt-14 space-y-5">
+          <div className="text-center">
+            <h3 id="pricing-table-heading" className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Transparent Subscription Plans (INR &amp; USD)
+            </h3>
+            <p className="text-xs sm:text-sm text-white/60 mt-1.5 max-w-2xl mx-auto">
+              INR billing (Razorpay &amp; Cashfree) is currently marked <strong className="text-amber-300">Payment Gateway in Review (Coming Soon)</strong>. USD Patreon plans and logged-in 1-Server Free Trials (coupon <code className="text-blue-300">FUSIONBOT</code>) are active.
+            </p>
+          </div>
+
+          <div
+            tabIndex={0}
+            role="region"
+            aria-labelledby="pricing-table-heading"
+            className="overflow-x-auto rounded-[28px] border border-white/10 bg-[#121216]/80 backdrop-blur-2xl"
+          >
+            <table className="w-full text-left border-collapse min-w-[660px]">
+              <caption className="sr-only">Fusion Bot published INR and USD subscription tiers and fulfillment status</caption>
+              <thead>
+                <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-white/60">
+                  <th scope="col" className="py-4 px-6">Plan Tier</th>
+                  <th scope="col" className="py-4 px-6">INR Pricing (India)</th>
+                  <th scope="col" className="py-4 px-6">USD Pricing (Global Patreon)</th>
+                  <th scope="col" className="py-4 px-6">Server Slots &amp; Delivery</th>
+                  <th scope="col" className="py-4 px-6">Checkout Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm text-white/85">
+                <tr>
+                  <th scope="row" className="py-4 px-6 font-semibold text-white">Free Tier</th>
+                  <td className="py-4 px-6">₹0</td>
+                  <td className="py-4 px-6">$0</td>
+                  <td className="py-4 px-6">All Public Servers • Instant Digital</td>
+                  <td className="py-4 px-6 text-emerald-400 font-medium">Active Immediately</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-4 px-6 font-semibold text-white">Starter Plan</th>
+                  <td className="py-4 px-6">₹79/month (₹759/year)</td>
+                  <td className="py-4 px-6">$3/month</td>
+                  <td className="py-4 px-6">1 Server Access • &lt;5m Digital Sync</td>
+                  <td className="py-4 px-6 text-amber-300 font-medium">INR: Coming Soon (Gateway in Review) • USD: Active</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-4 px-6 font-semibold text-white">Pro Server Plan</th>
+                  <td className="py-4 px-6">₹149/month (₹1,429/year)</td>
+                  <td className="py-4 px-6">$5/month</td>
+                  <td className="py-4 px-6">3 Servers (1 Server for Free Trials)</td>
+                  <td className="py-4 px-6 text-amber-300 font-medium">INR: Coming Soon (Gateway in Review) • USD: Active</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </Container>
     </Section>
   );
