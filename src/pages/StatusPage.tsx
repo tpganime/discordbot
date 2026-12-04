@@ -372,6 +372,7 @@ export const StatusPage = () => {
   useEffect(() => {
     fetchStats();
     const interval = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setCountdown((prev) => {
         if (prev <= 1) {
           fetchStats();

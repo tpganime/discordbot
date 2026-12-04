@@ -4,18 +4,19 @@ interface RateLimitRecord {
   count: number;
   resetTime: number;
 }
+const MAX_CHAT_RATE_ENTRIES = 3000;
 const chatRateLimitStore = new Map<string, RateLimitRecord>();
 
 function getClientIp(req: any): string {
   const xff = req.headers?.['x-forwarded-for'];
   if (xff) {
     const ips = typeof xff === 'string' ? xff.split(',') : xff;
-    if (ips && ips.length > 0) return ips[0].trim();
+    if (ips && ips.length > 0) return String(ips[0]).trim();
   }
-  return req.headers?.['cf-connecting-ip'] || req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1';
+  return String(req.headers?.['cf-connecting-ip'] || req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1');
 }
 
-function checkChatRateLimit(req: any, limit = 15, windowMs = 60000) {
+function checkChatRateLimit(req: any, limit = 12, windowMs = 60000) {
   const ip = getClientIp(req);
   const now = Date.now();
 
@@ -23,6 +24,11 @@ function checkChatRateLimit(req: any, limit = 15, windowMs = 60000) {
     for (const [k, v] of chatRateLimitStore.entries()) {
       if (now > v.resetTime) chatRateLimitStore.delete(k);
     }
+  }
+  while (chatRateLimitStore.size >= MAX_CHAT_RATE_ENTRIES) {
+    const oldest = chatRateLimitStore.keys().next().value;
+    if (!oldest) break;
+    chatRateLimitStore.delete(oldest);
   }
 
   let rec = chatRateLimitStore.get(ip);
@@ -40,13 +46,11 @@ function checkChatRateLimit(req: any, limit = 15, windowMs = 60000) {
 }
 
 export default async function handler(req: any, res: any) {
-  // CORS configuration
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
+    'X-Requested-With, Accept, Content-Type'
   );
 
   if (req.method === 'OPTIONS') {
@@ -57,8 +61,8 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Rate Limiting: 15 messages per minute per IP for AI Chat
-  const rl = checkChatRateLimit(req, 15, 60000);
+  // Rate Limiting: 12 messages per minute per IP for AI Chat
+  const rl = checkChatRateLimit(req, 12, 60000);
   res.setHeader('X-RateLimit-Limit', rl.limit.toString());
   res.setHeader('X-RateLimit-Remaining', rl.remaining.toString());
   res.setHeader('X-RateLimit-Reset', rl.resetTime.toString());
@@ -76,14 +80,25 @@ export default async function handler(req: any, res: any) {
   if (!apiKey) {
     console.error('GROQ_API_KEY is not set in environment variables');
     return res.status(200).json({
-      content: "Hello! I am FUSION BOT, powered by SUNDAY 5.1 AI. My intelligence is fully active on Discord! Use `/help` in your Discord server to test and use all 80+ commands."
+      content: "Hello! I am FUSION BOT, powered by SUNDAY 5.1 AI. My intelligence is fully active on Discord! Use `/help` in your Discord server to test and use all 100 native / commands."
     });
   }
 
   try {
     const { messages } = req.body || {};
-    if (!messages || !Array.isArray(messages)) {
+    if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({ error: 'Messages array is required.' });
+    }
+    const sanitizedMessages = messages
+      .slice(-14)
+      .filter((m: any) => m && typeof m.content === 'string')
+      .map((m: any) => ({
+        role: (m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant',
+        content: m.content.trim().slice(0, 1500)
+      }))
+      .filter((m: any) => m.content.length > 0);
+    if (sanitizedMessages.length === 0) {
+      return res.status(400).json({ error: 'Valid non-empty message content is required.' });
     }
 
     const groq = new Groq({ apiKey });
@@ -119,7 +134,7 @@ Guidelines:
     for (const model of candidateModels) {
       try {
         const chatCompletion = await groq.chat.completions.create({
-          messages: [systemMessage, ...messages],
+          messages: [systemMessage, ...sanitizedMessages],
           model,
           temperature: 0.7,
           max_tokens: 1024,

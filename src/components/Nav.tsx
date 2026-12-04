@@ -7,6 +7,7 @@ import { Container } from './ui/Container';
 import { Flex } from './ui/Flex';
 import { Typography } from './ui/Typography';
 import { APP_NAME, DISCORD_INVITE_URL, LOGO_URL, DASHBOARD_URL, DOCS_URL } from '../constants';
+import { fetchSharedLiveStats } from '../utils/liveStatsClient';
 
 export const Nav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,28 +17,17 @@ export const Nav = () => {
 
   useEffect(() => {
     const checkStatus = async () => {
-      const endpoints = ['/api/stats', 'https://panel.fusionhub.in/api/stats'];
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && typeof data === 'object') {
-              const online = data.online !== false && data.status?.toLowerCase() !== 'offline';
-              if (online) {
-                setIsBotOnline(true);
-                return;
-              }
-            }
-          }
-        } catch (e) {
-          // Try next endpoint
-        }
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const result = await fetchSharedLiveStats();
+      if (result && result.data) {
+        const online = result.data.online !== false && result.data.status?.toLowerCase() !== 'offline';
+        setIsBotOnline(online);
+        return;
       }
       setIsBotOnline(false);
     };
     checkStatus();
-    const interval = setInterval(checkStatus, 10000);
+    const interval = setInterval(checkStatus, 30000);
     return () => clearInterval(interval);
   }, []);
   

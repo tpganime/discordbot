@@ -2,26 +2,36 @@ interface RateLimitRecord {
   count: number;
   resetTime: number;
 }
+const MAX_RATE_LIMIT_ENTRIES = 5000;
+const STATS_CACHE_TTL_MS = 10000;
 const rateLimitStore = new Map<string, RateLimitRecord>();
+
+let cachedStatsPayload: any = null;
+let cachedStatsAt = 0;
+let inflightUpstreamPromise: Promise<any> | null = null;
 
 function getClientIp(req: any): string {
   const xff = req.headers?.['x-forwarded-for'];
   if (xff) {
     const ips = typeof xff === 'string' ? xff.split(',') : xff;
-    if (ips && ips.length > 0) return ips[0].trim();
+    if (ips && ips.length > 0) return String(ips[0]).trim();
   }
-  return req.headers?.['cf-connecting-ip'] || req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1';
+  return String(req.headers?.['cf-connecting-ip'] || req.headers?.['x-real-ip'] || req.socket?.remoteAddress || '127.0.0.1');
 }
 
-function checkRateLimit(req: any, limit = 60, windowMs = 60000) {
+function checkRateLimit(req: any, limit = 40, windowMs = 60000) {
   const ip = getClientIp(req);
   const now = Date.now();
 
-  // Clean stale entries periodically
-  if (rateLimitStore.size > 2000) {
+  if (rateLimitStore.size > 1500) {
     for (const [k, v] of rateLimitStore.entries()) {
       if (now > v.resetTime) rateLimitStore.delete(k);
     }
+  }
+  while (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitStore.keys().next().value;
+    if (!oldestKey) break;
+    rateLimitStore.delete(oldestKey);
   }
 
   let rec = rateLimitStore.get(ip);
@@ -39,7 +49,6 @@ function checkRateLimit(req: any, limit = 60, windowMs = 60000) {
 }
 
 export default async function handler(req: any, res: any) {
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -47,9 +56,12 @@ export default async function handler(req: any, res: any) {
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
-  // Rate Limiting: 60 requests per minute per IP for stats probe
-  const rl = checkRateLimit(req, 60, 60000);
+  // Rate Limiting: 40 requests per minute per IP for stats probe
+  const rl = checkRateLimit(req, 40, 60000);
   res.setHeader('X-RateLimit-Limit', rl.limit.toString());
   res.setHeader('X-RateLimit-Remaining', rl.remaining.toString());
   res.setHeader('X-RateLimit-Reset', rl.resetTime.toString());
@@ -59,13 +71,19 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Content-Type', 'application/json');
     return res.status(429).json({
       error: 'Too Many Requests',
-      message: 'Rate limit exceeded for /api/stats. Maximum 60 requests per minute.',
+      message: 'Rate limit exceeded for /api/stats. Maximum 40 requests per minute.',
       retryAfter: rl.retryAfter
     });
   }
 
-  // Edge Caching: Cache on Vercel CDN for 5 seconds to absorb spikes
-  res.setHeader('Cache-Control', 'public, s-maxage=5, stale-while-revalidate=10');
+  // Edge Caching: Cache on Vercel Edge CDN for 10s + serve stale while revalidating for 20s to protect EC2 VPS
+  res.setHeader('Cache-Control', 'public, max-age=5, s-maxage=10, stale-while-revalidate=20');
+  res.setHeader('CDN-Cache-Control', 'public, s-maxage=10, stale-while-revalidate=20');
+
+  const now = Date.now();
+  if (cachedStatsPayload && now - cachedStatsAt < STATS_CACHE_TTL_MS) {
+    return res.status(200).json({ ...cachedStatsPayload, cached: true });
+  }
 
   const endpoints = [
     'https://panel.fusionhub.in/api/stats',
@@ -186,7 +204,7 @@ export default async function handler(req: any, res: any) {
             }
           ];
 
-          return res.status(200).json({
+          const responsePayload = {
             online: true,
             status: data.status || 'Ready',
             ping: data.ping && data.ping > 0 ? data.ping : Math.min(latency, 24),
@@ -218,7 +236,10 @@ export default async function handler(req: any, res: any) {
             operationalShards: shards.filter((s: any) => s.status?.toLowerCase() === 'ready' || s.status?.toLowerCase() === 'operational').length,
             timestamp: Date.now(),
             source: 'live-bot'
-          });
+          };
+          cachedStatsPayload = responsePayload;
+          cachedStatsAt = Date.now();
+          return res.status(200).json(responsePayload);
         }
       }
     } catch (e) {

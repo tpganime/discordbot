@@ -8,11 +8,15 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '256kb' }));
 
-// In-memory Rate Limiting Store for server.ts
+// In-memory Rate Limiting Store for server.ts (Bounded LRU cap to protect RAM)
 interface ServerRateLimitRecord { count: number; resetTime: number; }
+const MAX_SERVER_RL_ENTRIES = 5000;
 const serverRateLimitStore = new Map<string, ServerRateLimitRecord>();
+let cachedServerStats: any = null;
+let cachedServerStatsAt = 0;
 
 function checkServerRateLimit(req: express.Request, limit: number, windowMs = 60000, prefix = 'web') {
   const xff = req.headers['x-forwarded-for'];
@@ -28,6 +32,11 @@ function checkServerRateLimit(req: express.Request, limit: number, windowMs = 60
     for (const [k, v] of serverRateLimitStore.entries()) {
       if (now > v.resetTime) serverRateLimitStore.delete(k);
     }
+  }
+  while (serverRateLimitStore.size >= MAX_SERVER_RL_ENTRIES) {
+    const oldest = serverRateLimitStore.keys().next().value;
+    if (!oldest) break;
+    serverRateLimitStore.delete(oldest);
   }
 
   let rec = serverRateLimitStore.get(key);
@@ -62,17 +71,17 @@ app.use((req, res, next) => {
   }
 
   // Route-specific rate limits
-  let limit = 120; // 120 requests/min for general website pages
+  let limit = 100; // 100 requests/min for general website pages
   let prefix = 'web';
 
   if (req.path === '/api/stats') {
-    limit = 60; // 60 requests/min for /api/stats
+    limit = 40; // 40 requests/min for /api/stats
     prefix = 'stats';
   } else if (req.path === '/api/chat') {
-    limit = 15; // 15 requests/min for AI chat
+    limit = 12; // 12 requests/min for AI chat
     prefix = 'chat';
   } else if (req.path.startsWith('/api/')) {
-    limit = 60;
+    limit = 45;
     prefix = 'api';
   }
 
@@ -106,9 +115,20 @@ app.post('/api/chat', async (req, res) => {
   }
 
   try {
-    const { messages } = req.body;
-    if (!messages || !Array.isArray(messages)) {
+    const { messages } = req.body || {};
+    if (!messages || !Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({ error: 'Invalid request body', details: 'Messages array is required.' });
+    }
+    const sanitizedMessages = messages
+      .slice(-14)
+      .filter((m: any) => m && typeof m.content === 'string')
+      .map((m: any) => ({
+        role: (m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant',
+        content: m.content.trim().slice(0, 1500)
+      }))
+      .filter((m: any) => m.content.length > 0);
+    if (sanitizedMessages.length === 0) {
+      return res.status(400).json({ error: 'Invalid request body', details: 'Non-empty messages are required.' });
     }
 
     const groq = new Groq({ apiKey });
@@ -144,7 +164,7 @@ Guidelines:
     for (const model of candidateModels) {
       try {
         const chatCompletion = await groq.chat.completions.create({
-          messages: [systemMessage, ...messages],
+          messages: [systemMessage, ...sanitizedMessages],
           model,
           temperature: 0.7,
           max_tokens: 1024,
@@ -174,9 +194,14 @@ Guidelines:
   }
 });
 
-// API Route for Live Bot Stats
+// API Route for Live Bot Stats (10s in-memory snapshot cache to shield EC2 VPS)
 app.get('/api/stats', async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'public, max-age=5, s-maxage=10, stale-while-revalidate=20');
+  const now = Date.now();
+  if (cachedServerStats && now - cachedServerStatsAt < 10000) {
+    return res.json({ ...cachedServerStats, cached: true });
+  }
   const endpoints = [
     'https://panel.fusionhub.in/api/stats',
     'http://13.218.220.128/api/stats'
@@ -193,6 +218,8 @@ app.get('/api/stats', async (req, res) => {
 
       if (panelRes.ok) {
         const data = await panelRes.json();
+        cachedServerStats = data;
+        cachedServerStatsAt = Date.now();
         return res.json(data);
       }
     } catch (_) {}

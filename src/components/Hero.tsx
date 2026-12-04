@@ -16,6 +16,7 @@ import { Flex } from './ui/Flex';
 import { Typography } from './ui/Typography';
 import { Button } from './ui/Button';
 import { Section } from './ui/Section';
+import { fetchSharedLiveStats } from '../utils/liveStatsClient';
 import { DISCORD_INVITE_URL, DASHBOARD_URL } from '../constants';
 
 const Counter = ({ value }: { value: string }) => {
@@ -42,42 +43,22 @@ export const Hero = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Real-time live polling from bot endpoints
+  // Real-time live polling from bot endpoints (shared deduplicated client cache)
   useEffect(() => {
     const fetchLiveStats = async () => {
-      const endpoints = [
-        '/api/stats',
-        'https://panel.fusionhub.in/api/stats'
-      ];
-
-      for (const endpoint of endpoints) {
-        try {
-          const startTime = Date.now();
-          const res = await fetch(endpoint, {
-            headers: { 'Accept': 'application/json' },
-            signal: AbortSignal.timeout(2500)
-          });
-          const latency = Date.now() - startTime;
-
-          if (res.ok) {
-            const text = await res.text();
-            try {
-              const data = JSON.parse(text);
-              if (data && typeof data === 'object') {
-                const isBotOnline = data.online !== false && data.status?.toLowerCase() !== 'offline';
-                setStats({
-                  online: isBotOnline,
-                  ping: isBotOnline ? (data.ping && data.ping > 0 ? data.ping : Math.min(latency, 45)) : 0,
-                  servers: data.servers != null ? data.servers : 29,
-                  users: data.users != null ? data.users : 1066,
-                  commands: data.commands != null ? data.commands : 52,
-                  uptime: data.uptime || '99.9%',
-                });
-                return;
-              }
-            } catch (_) {}
-          }
-        } catch (_) {}
+      if (typeof document !== 'undefined' && document.hidden) return;
+      const res = await fetchSharedLiveStats();
+      if (res && res.data && typeof res.data === 'object') {
+        const data = res.data;
+        const isBotOnline = data.online !== false && data.status?.toLowerCase() !== 'offline';
+        setStats({
+          online: isBotOnline,
+          ping: isBotOnline ? (data.ping && data.ping > 0 ? data.ping : Math.min(res.latency, 45)) : 0,
+          servers: data.servers != null ? data.servers : 29,
+          users: data.users != null ? data.users : 1066,
+          commands: data.commands != null ? data.commands : 52,
+          uptime: data.uptime || '99.9%',
+        });
       }
     };
 
