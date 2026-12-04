@@ -91,7 +91,7 @@
     }
   ],
   "redirects": [
-    { "source": "/docs", "destination": "https://docs.fusionhub.in/", "permanent": false },
+    { "source": "/docs", "destination": "https://docs.fusionhub.in/discord-bot/home", "permanent": false },
     { "source": "/developers", "destination": "https://docs.fusionhub.in/discord-bot/api", "permanent": false },
     { "source": "/notice", "destination": "https://docs.fusionhub.in/discord-bot/notice", "permanent": false },
     { "source": "/terms", "destination": "https://docs.fusionhub.in/discord-bot/terms", "permanent": true },

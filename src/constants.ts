@@ -6,7 +6,7 @@ export const SUPPORT_EMAIL = 'mail@fusionhub.in';
 export const SUPPORT_HOURS = '10:00 AM – 8:00 PM IST (Mon - Sat) | 24/7 Discord Live Support';
 export const DISCORD_INVITE_URL = 'https://discord.com/oauth2/authorize?client_id=1485375910562758967&permissions=8&integration_type=0&scope=bot';
 export const DASHBOARD_URL = 'https://panel.fusionhub.in/dashboard';
-export const DOCS_URL = 'https://docs.fusionhub.in/';
+export const DOCS_URL = 'https://docs.fusionhub.in/discord-bot/home';
 export const DOCS_TERMS_URL = 'https://docs.fusionhub.in/discord-bot/terms';
 export const DOCS_PRIVACY_URL = 'https://docs.fusionhub.in/discord-bot/privacy';
 export const DOCS_NOTICE_URL = 'https://docs.fusionhub.in/discord-bot/notice';
