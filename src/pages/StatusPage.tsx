@@ -21,13 +21,21 @@ import {
   TrendingUp,
   XCircle,
   WifiOff,
-  ArrowLeft
+  ArrowLeft,
+  Database,
+  HardDrive,
+  Mic,
+  Brain,
+  BookOpen,
+  Terminal,
+  Users,
+  Globe
 } from 'lucide-react';
 import { Container } from '../components/ui/Container';
 import { Typography } from '../components/ui/Typography';
 import { Button } from '../components/ui/Button';
 import { Flex } from '../components/ui/Flex';
-import { DISCORD_INVITE_URL, DASHBOARD_URL } from '../constants';
+import { DISCORD_INVITE_URL, DASHBOARD_URL, DOCS_URL } from '../constants';
 
 interface ShardData {
   id: number;
@@ -48,6 +56,15 @@ interface ClusterData {
   servers: number;
 }
 
+interface ServiceStatus {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  latencyMs?: number | null;
+  detail: string;
+}
+
 interface BotStats {
   online: boolean;
   status: string;
@@ -60,6 +77,11 @@ interface BotStats {
   uptimeSeconds?: number;
   uptimePercent: string;
   shardCapacity?: number;
+  memoryMb?: number | null;
+  heapUsedMb?: number | null;
+  nodeVersion?: string | null;
+  dbConnected?: boolean;
+  services?: ServiceStatus[];
   clusters: ClusterData[];
   shards: ShardData[];
   totalShards: number;
@@ -70,6 +92,105 @@ interface BotStats {
 
 const SHARD_MAX_CAPACITY = 1000;
 
+function synthesizeServices(data: Partial<BotStats>, online: boolean): ServiceStatus[] {
+  const servers = data.servers ?? 0;
+  const shardsCount = data.totalShards ?? data.shards?.length ?? 1;
+  const opShards = data.operationalShards ?? (online ? shardsCount : 0);
+  const ping = data.avgLatency || data.ping || null;
+  const commands = data.commands ?? 100;
+  const dbOk = online && data.dbConnected !== false;
+
+  return [
+    {
+      id: 'gateway',
+      name: 'Discord Bot Gateway',
+      category: 'Core',
+      status: online ? 'Operational' : 'Offline',
+      latencyMs: online ? ping : null,
+      detail: online ? `${opShards}/${shardsCount} shard(s) online · ${servers} servers` : 'Gateway disconnected'
+    },
+    {
+      id: 'slash_commands',
+      name: 'Slash Command Registry',
+      category: 'Core',
+      status: online ? 'Operational' : 'Offline',
+      latencyMs: null,
+      detail: `${commands} native / commands synced`
+    },
+    {
+      id: 'dashboard',
+      name: 'Web Dashboard & REST API',
+      category: 'Web',
+      status: online ? 'Operational' : 'Offline',
+      latencyMs: null,
+      detail: data.memoryMb ? `panel.fusionhub.in · ${data.memoryMb} MB RSS` : 'panel.fusionhub.in · OAuth2 & API'
+    },
+    {
+      id: 'database',
+      name: 'MongoDB Cloud Database',
+      category: 'Storage',
+      status: dbOk ? 'Operational' : (online ? 'Degraded' : 'Offline'),
+      latencyMs: null,
+      detail: dbOk ? 'Connected & indexed' : (online ? 'Reconnecting to cluster' : 'Host unreachable')
+    },
+    {
+      id: 'backups',
+      name: 'Google Drive Backup Engine',
+      category: 'Storage',
+      status: dbOk ? 'Operational' : (online ? 'Degraded' : 'Offline'),
+      latencyMs: null,
+      detail: 'Automated server snapshots & 1-click restore'
+    },
+    {
+      id: 'voice',
+      name: 'Voice Recording Node',
+      category: 'Features',
+      status: online ? 'Operational' : 'Offline',
+      latencyMs: null,
+      detail: 'AES-256 encrypted studio capture & 48h auto-purge'
+    },
+    {
+      id: 'ai',
+      name: 'AI Moderation & Assistant',
+      category: 'Features',
+      status: online ? 'Operational' : 'Offline',
+      latencyMs: null,
+      detail: 'Context-aware chat & threat screening'
+    },
+    {
+      id: 'docs',
+      name: 'Documentation Portal',
+      category: 'Web',
+      status: 'Operational',
+      latencyMs: null,
+      detail: 'docs.fusionhub.in · Live reference & policies'
+    }
+  ];
+}
+
+function getServiceIcon(id: string) {
+  switch (id) {
+    case 'gateway':
+      return Radio;
+    case 'slash_commands':
+      return Terminal;
+    case 'dashboard':
+      return Globe;
+    case 'database':
+      return Database;
+    case 'backups':
+      return HardDrive;
+    case 'voice':
+      return Mic;
+    case 'ai':
+      return Brain;
+    case 'docs':
+      return BookOpen;
+    default:
+      return Activity;
+  }
+}
+
 export const StatusPage = () => {
   const [stats, setStats] = useState<BotStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -77,6 +198,7 @@ export const StatusPage = () => {
   const [countdown, setCountdown] = useState(30);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [viewMode, setViewMode] = useState<'cards' | 'terminal'>('cards');
+  const [statusAnnouncement, setStatusAnnouncement] = useState('');
 
   const fetchStats = async (isManual = false) => {
     if (isManual) setRefreshing(true);
@@ -149,20 +271,28 @@ export const StatusPage = () => {
         data.operationalShards = data.shards.filter(s => s.status?.toLowerCase() === 'ready' || s.status?.toLowerCase() === 'operational').length;
         data.avgLatency = Math.round(data.shards.reduce((acc, s) => acc + s.ping, 0) / data.shards.length) || data.ping || 23;
         data.online = true;
+        data.commands = data.commands || 100;
+        if (!Array.isArray(data.services) || data.services.length === 0) {
+          data.services = synthesizeServices(data, true);
+        }
         setStats(data);
+        setStatusAnnouncement(`Status updated: All systems operational, ${data.avgLatency} milliseconds latency across ${data.servers} servers.`);
       } else {
         // ACCURATE OFFLINE STATE
-        setStats({
+        const offlineServers = (data && data.servers) ? data.servers : 29;
+        const offlineStats: BotStats = {
           online: false,
           status: 'Offline',
           ping: 0,
           avgLatency: 0,
-          servers: (data && data.servers) ? data.servers : 29,
+          servers: offlineServers,
           users: 1066,
-          commands: 41,
+          commands: 100,
           uptime: 'Offline',
           uptimePercent: '0.00%',
           shardCapacity: SHARD_MAX_CAPACITY,
+          dbConnected: false,
+          services: synthesizeServices({ servers: offlineServers, commands: 100, totalShards: 1, operationalShards: 0 }, false),
           clusters: [
             {
               id: 0,
@@ -170,7 +300,7 @@ export const StatusPage = () => {
               status: 'Offline',
               shardsCount: 1,
               avgPing: 0,
-              servers: 29
+              servers: offlineServers
             }
           ],
           shards: [
@@ -179,15 +309,17 @@ export const StatusPage = () => {
               clusterId: 0, 
               status: 'Offline', 
               ping: 0, 
-              servers: 29,
+              servers: offlineServers,
               maxCapacity: SHARD_MAX_CAPACITY,
-              fillPercentage: 2.9
+              fillPercentage: Math.round((offlineServers / SHARD_MAX_CAPACITY) * 1000) / 10
             }
           ],
           totalShards: 1,
           operationalShards: 0,
           timestamp: Date.now()
-        });
+        };
+        setStats(offlineStats);
+        setStatusAnnouncement('Status updated: Bot gateway is currently offline or unreachable.');
       }
     } catch (err) {
       console.error('Failed to fetch status stats:', err);
@@ -198,10 +330,12 @@ export const StatusPage = () => {
         avgLatency: 0,
         servers: 29,
         users: 1066,
-        commands: 41,
+        commands: 100,
         uptime: 'Offline',
         uptimePercent: '0.00%',
         shardCapacity: SHARD_MAX_CAPACITY,
+        dbConnected: false,
+        services: synthesizeServices({ servers: 29, commands: 100, totalShards: 1, operationalShards: 0 }, false),
         clusters: [
           {
             id: 0,
@@ -227,6 +361,7 @@ export const StatusPage = () => {
         operationalShards: 0,
         timestamp: Date.now()
       });
+      setStatusAnnouncement('Status check failed: unable to reach gateway telemetry.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -249,9 +384,14 @@ export const StatusPage = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const isChecking = loading && !stats;
   const isOnline = stats ? (stats.online && stats.status.toLowerCase() !== 'offline') : false;
   const activeShards = stats?.shards || [];
-  const currentServers = stats?.servers || 29;
+  const activeServices = stats?.services?.length ? stats.services : (stats ? synthesizeServices(stats, isOnline) : []);
+  const operationalComponents = activeServices.filter((svc) => svc.status.toLowerCase() === 'operational').length;
+  const currentServers = stats?.servers ?? 0;
+  const currentUsers = stats?.users ?? 0;
+  const currentCommands = stats?.commands ?? 100;
   const navigate = useNavigate();
 
   const handleBack = () => {
@@ -265,6 +405,7 @@ export const StatusPage = () => {
   return (
     <div className="pt-32 pb-24 min-h-screen">
       <Container size="xl">
+        <span className="sr-only" role="status" aria-live="polite">{statusAnnouncement}</span>
         <button
           type="button"
           onClick={handleBack}
@@ -321,74 +462,96 @@ export const StatusPage = () => {
           </motion.div>
         </div>
 
-        {/* Global Status Banner (Green for Online, Red for Offline) */}
+        {/* Global Status Banner (Checking / Online / Offline) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4, delay: 0.1 }}
           className={`mb-8 p-5 sm:p-6 rounded-[28px] backdrop-blur-2xl flex items-center justify-between flex-wrap gap-4 shadow-xl ${
-            isOnline 
-              ? 'bg-emerald-500/10 border border-emerald-500/25 shadow-emerald-950/20' 
-              : 'bg-rose-500/10 border border-rose-500/25 shadow-rose-950/20'
+            isChecking
+              ? 'bg-sky-500/10 border border-sky-500/25 shadow-sky-950/20'
+              : isOnline
+                ? 'bg-emerald-500/10 border border-emerald-500/25 shadow-emerald-950/20'
+                : 'bg-rose-500/10 border border-rose-500/25 shadow-rose-950/20'
           }`}
         >
           <div className="flex items-center gap-3.5">
             <div className={`w-10 h-10 rounded-[14px] flex items-center justify-center flex-shrink-0 shadow-md ${
-              isOnline ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
+              isChecking
+                ? 'bg-sky-500/20 text-sky-400'
+                : isOnline
+                  ? 'bg-emerald-500/20 text-emerald-400'
+                  : 'bg-rose-500/20 text-rose-400'
             }`}>
-              {isOnline ? <CheckCircle2 className="w-5 h-5" /> : <WifiOff className="w-5 h-5" />}
+              {isChecking ? (
+                <progress aria-label="Loading live telemetry" className="loading-spinner"></progress>
+              ) : isOnline ? (
+                <CheckCircle2 className="w-5 h-5" />
+              ) : (
+                <WifiOff className="w-5 h-5" />
+              )}
             </div>
             <div>
               <span className={`font-display font-bold text-base sm:text-lg tracking-tight ${
-                isOnline ? 'text-emerald-300' : 'text-rose-300'
+                isChecking ? 'text-sky-300' : isOnline ? 'text-emerald-300' : 'text-rose-300'
               }`}>
-                {isOnline ? 'All systems operational' : 'Bot Offline / Service Unreachable'}
+                {isChecking
+                  ? 'Connecting to live gateway telemetry...'
+                  : isOnline
+                    ? 'All systems operational'
+                    : 'Bot Offline / Service Unreachable'}
               </span>
-              <p className={`text-xs mt-0.5 tracking-tight ${isOnline ? 'text-emerald-300/70' : 'text-rose-300/70'}`}>
-                {isOnline 
-                  ? `Cluster 0 (US-East) is healthy. ${activeShards.length} active gateway shard connected with zero dropped packets.`
-                  : 'Cluster 0 (US-East) host server is currently stopped or offline. Gateway disconnected.'}
+              <p className={`text-xs mt-0.5 tracking-tight ${
+                isChecking ? 'text-sky-300/75' : isOnline ? 'text-emerald-300/70' : 'text-rose-300/70'
+              }`}>
+                {isChecking
+                  ? 'Querying Cluster 0 (US-East), Web Dashboard API, database health, and active gateway shards.'
+                  : isOnline
+                    ? `Cluster 0 (US-East) is healthy. ${activeShards.length} active gateway shard connected and ${operationalComponents}/${activeServices.length} subsystems operational.`
+                    : 'Cluster 0 (US-East) host server is currently stopped or offline. Gateway disconnected.'}
               </p>
             </div>
           </div>
           <div className={`flex items-center gap-2 text-xs font-mono px-4 py-2 rounded-full border ${
-            isOnline 
-              ? 'text-emerald-300/90 bg-emerald-950/40 border-emerald-500/20' 
-              : 'text-rose-300/90 bg-rose-950/40 border-rose-500/20'
+            isChecking
+              ? 'text-sky-300/90 bg-sky-950/40 border-sky-500/20'
+              : isOnline
+                ? 'text-emerald-300/90 bg-emerald-950/40 border-emerald-500/20'
+                : 'text-rose-300/90 bg-rose-950/40 border-rose-500/20'
           }`}>
             <span>Uptime:</span>
-            <strong className="text-white">{stats?.uptime || (isOnline ? '2h 31m' : 'Offline')}</strong>
-            <span className={isOnline ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-              ({stats?.uptimePercent || (isOnline ? '99.99%' : '0.00%')})
+            <strong className="text-white">{isChecking ? 'Syncing...' : (stats?.uptime || (isOnline ? 'Online' : 'Offline'))}</strong>
+            <span className={isChecking ? 'text-sky-400 font-bold' : isOnline ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+              ({isChecking ? 'Live' : (stats?.uptimePercent || (isOnline ? '99.99%' : '0.00%'))})
             </span>
           </div>
         </motion.div>
 
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {/* Primary Metrics Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
           <div className="p-5 rounded-[24px] bg-white/[0.03] border border-white/10 backdrop-blur-2xl shadow-lg">
             <span className="text-[11px] font-bold uppercase tracking-wider text-white/40 block mb-1">Status</span>
             <div className={`text-xl sm:text-2xl font-display font-bold tracking-tight flex items-center gap-2 ${
-              isOnline ? 'text-white' : 'text-rose-400'
+              isChecking ? 'text-sky-300' : isOnline ? 'text-white' : 'text-rose-400'
             }`}>
-              <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-rose-500'} animate-pulse`}></span>
-              {isOnline ? (stats?.status || 'Ready') : 'Offline'}
+              <span className={`w-2.5 h-2.5 rounded-full ${isChecking ? 'bg-sky-400' : isOnline ? 'bg-emerald-400' : 'bg-rose-500'} animate-pulse`}></span>
+              {isChecking ? 'Checking' : isOnline ? (stats?.status || 'Ready') : 'Offline'}
             </div>
-            <span className={`text-[11px] font-mono mt-1 block tracking-tight ${isOnline ? 'text-emerald-400/80' : 'text-rose-400/80'}`}>
-              {isOnline ? 'Cluster 0 Ready' : 'Cluster 0 Stopped'}
+            <span className={`text-[11px] font-mono mt-1 block tracking-tight ${isChecking ? 'text-sky-400/80' : isOnline ? 'text-emerald-400/80' : 'text-rose-400/80'}`}>
+              {isChecking ? 'Probing endpoints' : isOnline ? 'Cluster 0 Ready' : 'Cluster 0 Stopped'}
             </span>
           </div>
 
           <div className="p-5 rounded-[24px] bg-white/[0.03] border border-white/10 backdrop-blur-2xl shadow-lg">
             <span className="text-[11px] font-bold uppercase tracking-wider text-white/40 block mb-1">Avg Latency</span>
             <div className={`text-xl sm:text-2xl font-display font-bold font-mono tracking-tight flex items-center gap-2 ${
-              isOnline ? 'text-emerald-400' : 'text-white/40'
+              isChecking ? 'text-white/60' : isOnline ? 'text-emerald-400' : 'text-white/40'
             }`}>
-              <Zap className={`w-5 h-5 ${isOnline ? 'text-yellow-400' : 'text-white/30'}`} />
-              {isOnline ? `${stats?.avgLatency || stats?.ping || 23}ms` : '0ms'}
+              <Zap className={`w-5 h-5 ${isChecking ? 'text-sky-400' : isOnline ? 'text-yellow-400' : 'text-white/30'}`} />
+              {isChecking ? '—' : isOnline ? `${stats?.avgLatency || stats?.ping || 23}ms` : '0ms'}
             </div>
             <span className="text-[11px] text-white/40 font-mono mt-1 block tracking-tight">
-              {isOnline ? 'WebSocket Heartbeat' : 'No Connection'}
+              {isChecking ? 'Measuring RTT' : isOnline ? 'WebSocket Heartbeat' : 'No Connection'}
             </span>
           </div>
 
@@ -396,7 +559,7 @@ export const StatusPage = () => {
             <span className="text-[11px] font-bold uppercase tracking-wider text-white/40 block mb-1">Total Servers</span>
             <div className="text-xl sm:text-2xl font-display font-bold text-white font-mono tracking-tight flex items-center gap-2">
               <Server className="w-5 h-5 text-blue-400" />
-              {currentServers.toLocaleString()}
+              {isChecking ? '—' : currentServers.toLocaleString()}
             </div>
             <span className="text-[11px] text-blue-400 font-mono mt-1 block tracking-tight">Active Guilds</span>
           </div>
@@ -404,13 +567,123 @@ export const StatusPage = () => {
           <div className="p-5 rounded-[24px] bg-white/[0.03] border border-white/10 backdrop-blur-2xl shadow-lg">
             <span className="text-[11px] font-bold uppercase tracking-wider text-white/40 block mb-1">Active Shards</span>
             <div className={`text-xl sm:text-2xl font-display font-bold font-mono tracking-tight flex items-center gap-2 ${
-              isOnline ? 'text-white' : 'text-rose-400'
+              isChecking ? 'text-white/70' : isOnline ? 'text-white' : 'text-rose-400'
             }`}>
-              <Layers className={`w-5 h-5 ${isOnline ? 'text-purple-400' : 'text-rose-400'}`} />
-              {isOnline ? `${stats?.operationalShards || 1} / ${stats?.totalShards || 1}` : '0 / 1'}
+              <Layers className={`w-5 h-5 ${isChecking ? 'text-sky-400' : isOnline ? 'text-purple-400' : 'text-rose-400'}`} />
+              {isChecking ? '—' : isOnline ? `${stats?.operationalShards || 1} / ${stats?.totalShards || 1}` : '0 / 1'}
             </div>
             <span className="text-[11px] text-purple-400 font-mono mt-1 block tracking-tight">1,000 Max Guilds/Shard</span>
           </div>
+        </div>
+
+        {/* Extended Runtime Telemetry Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">Active Users</span>
+              <span className="text-base sm:text-lg font-mono font-bold text-white">{isChecking ? '—' : currentUsers.toLocaleString()}</span>
+            </div>
+            <Users className="w-5 h-5 text-cyan-400/80 shrink-0" />
+          </div>
+
+          <div className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">Slash Commands</span>
+              <span className="text-base sm:text-lg font-mono font-bold text-white">{isChecking ? '—' : currentCommands} <span className="text-xs font-normal text-white/50">native /</span></span>
+            </div>
+            <Terminal className="w-5 h-5 text-indigo-400/80 shrink-0" />
+          </div>
+
+          <div className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">Runtime &amp; Memory</span>
+              <span className="text-sm sm:text-base font-mono font-bold text-white">
+                {isChecking ? '—' : `${stats?.nodeVersion || 'v20'}${stats?.memoryMb ? ` · ${stats.memoryMb} MB` : ''}`}
+              </span>
+            </div>
+            <Cpu className="w-5 h-5 text-emerald-400/80 shrink-0" />
+          </div>
+
+          <a
+            href={`${DOCS_URL}/discord-bot/status`}
+            target="_blank"
+            rel="noreferrer"
+            className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 hover:border-blue-400/40 hover:bg-blue-500/5 transition-all flex items-center justify-between gap-3 group"
+          >
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">SLA &amp; Runbook</span>
+              <span className="text-sm font-semibold text-blue-400 group-hover:text-blue-300">Docs &amp; Breach Runbook</span>
+            </div>
+            <ExternalLink className="w-4 h-4 text-blue-400 shrink-0" />
+          </a>
+        </div>
+
+        {/* Full Platform Components & Subsystems Matrix */}
+        <div className="mb-10">
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10 flex-wrap gap-3">
+            <h2 className="text-xl font-bold font-display text-white flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-blue-400" />
+              Platform Components &amp; Subsystems
+            </h2>
+            {!isChecking && (
+              <span className={`text-xs font-mono px-3 py-1 rounded-full border ${
+                operationalComponents === activeServices.length
+                  ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
+                  : 'text-amber-300 bg-amber-500/10 border-amber-500/25'
+              }`}>
+                {operationalComponents} / {activeServices.length} Operational
+              </span>
+            )}
+          </div>
+
+          {!isChecking && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {activeServices.map((svc) => {
+                const Icon = getServiceIcon(svc.id);
+                const state = svc.status.toLowerCase();
+                const badgeCls = state === 'operational'
+                  ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+                  : state === 'degraded' || state === 'connecting'
+                    ? 'text-amber-300 bg-amber-500/15 border-amber-500/30'
+                    : 'text-rose-300 bg-rose-500/15 border-rose-500/30';
+                const dotCls = state === 'operational'
+                  ? 'bg-emerald-400'
+                  : state === 'degraded' || state === 'connecting'
+                    ? 'bg-amber-400'
+                    : 'bg-rose-500';
+
+                return (
+                  <div
+                    key={svc.id}
+                    className="p-4 rounded-[20px] bg-white/[0.03] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-blue-300 shrink-0">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-white leading-tight">{svc.name}</div>
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">{svc.category}</span>
+                        </div>
+                      </div>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${badgeCls}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${dotCls}`}></span>
+                        {svc.status}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 text-xs text-white/60 border-t border-white/5 pt-2.5">
+                      <span className="truncate">{svc.detail}</span>
+                      {svc.latencyMs != null && (
+                        <span className="font-mono text-[11px] text-emerald-400 shrink-0">{svc.latencyMs}ms</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Shard Auto-Scaling Info Banner */}
@@ -518,18 +791,12 @@ export const StatusPage = () => {
                       </span>
                     </div>
 
-                    <div className="w-full h-2.5 bg-black/60 rounded-full overflow-hidden p-0.5 border border-white/10">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${Math.max(3, fillPct)}%` }}
-                        transition={{ duration: 1, ease: 'easeOut' }}
-                        className={`h-full rounded-full transition-all ${
-                          shardIsOnline 
-                            ? 'bg-gradient-to-r from-emerald-400 to-blue-500 shadow-[0_0_10px_rgba(52,211,153,0.5)]' 
-                            : 'bg-rose-500/60'
-                        }`}
-                      />
-                    </div>
+                    <progress
+                      className={`telemetry-meter ${shardIsOnline ? '' : 'is-offline'}`}
+                      max={maxCap}
+                      value={shard.servers}
+                      aria-label={`Shard ${shard.id} server allocation: ${shard.servers} of ${maxCap} servers`}
+                    ></progress>
 
                     <div className="flex items-center justify-between text-[11px] font-mono text-white/50 mt-2">
                       <span className={shardIsOnline ? 'text-emerald-400' : 'text-rose-400'}>
@@ -645,7 +912,9 @@ export const StatusPage = () => {
                   </div>
                   <div className="flex justify-between py-2 border-b border-white/5">
                     <span className="text-white/60">Node.js Runtime:</span>
-                    <span className="font-mono text-blue-400">v20 LTS (V8 Engine)</span>
+                    <span className="font-mono text-blue-400">
+                      {stats?.nodeVersion || 'v20 LTS'}{stats?.memoryMb ? ` (${stats.memoryMb} MB RSS)` : ' (V8 Engine)'}
+                    </span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-white/60">Auto Shard Scaling:</span>

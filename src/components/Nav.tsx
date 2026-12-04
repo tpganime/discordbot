@@ -16,17 +16,25 @@ export const Nav = () => {
 
   useEffect(() => {
     const checkStatus = async () => {
-      try {
-        const res = await fetch('/api/stats', { signal: AbortSignal.timeout(2500) });
-        if (res.ok) {
-          const data = await res.json();
-          setIsBotOnline(data.online !== false && data.status?.toLowerCase() !== 'offline');
-        } else {
-          setIsBotOnline(false);
+      const endpoints = ['/api/stats', 'https://panel.fusionhub.in/api/stats'];
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { signal: AbortSignal.timeout(2500) });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+              const online = data.online !== false && data.status?.toLowerCase() !== 'offline';
+              if (online) {
+                setIsBotOnline(true);
+                return;
+              }
+            }
+          }
+        } catch (e) {
+          // Try next endpoint
         }
-      } catch (e) {
-        setIsBotOnline(false);
       }
+      setIsBotOnline(false);
     };
     checkStatus();
     const interval = setInterval(checkStatus, 10000);

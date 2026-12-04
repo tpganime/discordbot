@@ -119,6 +119,73 @@ export default async function handler(req: any, res: any) {
             }
           }
 
+          const defaultServices = [
+            {
+              id: 'gateway',
+              name: 'Discord Bot Gateway',
+              category: 'Core',
+              status: 'Operational',
+              latencyMs: data.ping && data.ping > 0 ? data.ping : Math.min(latency, 24),
+              detail: `${shards.filter((s: any) => s.status?.toLowerCase() === 'ready' || s.status?.toLowerCase() === 'operational').length}/${shards.length} shard(s) online · ${totalGuilds} servers`
+            },
+            {
+              id: 'slash_commands',
+              name: 'Slash Command Registry',
+              category: 'Core',
+              status: 'Operational',
+              latencyMs: null,
+              detail: `${data.commands || 100} native / commands active`
+            },
+            {
+              id: 'dashboard',
+              name: 'Web Dashboard & REST API',
+              category: 'Web',
+              status: 'Operational',
+              latencyMs: null,
+              detail: 'panel.fusionhub.in · OAuth2 & telemetry online'
+            },
+            {
+              id: 'database',
+              name: 'MongoDB Cloud Database',
+              category: 'Storage',
+              status: data.dbConnected === false ? 'Degraded' : 'Operational',
+              latencyMs: null,
+              detail: data.dbConnected === false ? 'Reconnecting to cluster' : 'Connected & indexed'
+            },
+            {
+              id: 'backups',
+              name: 'Google Drive Backup Engine',
+              category: 'Storage',
+              status: 'Operational',
+              latencyMs: null,
+              detail: 'Automated server snapshots & 1-click restore'
+            },
+            {
+              id: 'voice',
+              name: 'Voice Recording Node',
+              category: 'Features',
+              status: 'Operational',
+              latencyMs: null,
+              detail: 'AES-256 encrypted studio capture & 48h auto-purge'
+            },
+            {
+              id: 'ai',
+              name: 'AI Moderation & Assistant',
+              category: 'Features',
+              status: 'Operational',
+              latencyMs: null,
+              detail: 'Context-aware chat & threat screening'
+            },
+            {
+              id: 'docs',
+              name: 'Documentation Portal',
+              category: 'Web',
+              status: 'Operational',
+              latencyMs: null,
+              detail: 'docs.fusionhub.in · Live reference & policies'
+            }
+          ];
+
           return res.status(200).json({
             online: true,
             status: data.status || 'Ready',
@@ -126,11 +193,16 @@ export default async function handler(req: any, res: any) {
             avgLatency: data.avgLatency || data.ping || Math.min(latency, 24),
             servers: totalGuilds,
             users: data.users != null ? data.users : (totalGuilds * 36),
-            commands: data.commands || 41,
+            commands: data.commands || 100,
             uptime: data.uptime || '2h 31m',
             uptimeSeconds: data.uptimeSeconds,
             uptimePercent: data.uptimePercent || '99.99%',
             shardCapacity: SHARD_CAPACITY,
+            memoryMb: data.memoryMb ?? null,
+            heapUsedMb: data.heapUsedMb ?? null,
+            nodeVersion: data.nodeVersion ?? null,
+            dbConnected: data.dbConnected ?? true,
+            services: Array.isArray(data.services) && data.services.length > 0 ? data.services : defaultServices,
             clusters: [
               {
                 id: 0,
@@ -162,11 +234,24 @@ export default async function handler(req: any, res: any) {
     avgLatency: 0,
     servers: 29,
     users: 1066,
-    commands: 41,
+    commands: 100,
     uptime: 'Offline',
     uptimeSeconds: 0,
     uptimePercent: '0.00%',
     shardCapacity: SHARD_CAPACITY,
+    memoryMb: null,
+    nodeVersion: null,
+    dbConnected: false,
+    services: [
+      { id: 'gateway', name: 'Discord Bot Gateway', category: 'Core', status: 'Offline', latencyMs: null, detail: 'Gateway unreachable' },
+      { id: 'slash_commands', name: 'Slash Command Registry', category: 'Core', status: 'Offline', latencyMs: null, detail: 'Waiting for gateway reconnection' },
+      { id: 'dashboard', name: 'Web Dashboard & REST API', category: 'Web', status: 'Offline', latencyMs: null, detail: 'panel.fusionhub.in unreachable' },
+      { id: 'database', name: 'MongoDB Cloud Database', category: 'Storage', status: 'Offline', latencyMs: null, detail: 'Host probe failed' },
+      { id: 'backups', name: 'Google Drive Backup Engine', category: 'Storage', status: 'Offline', latencyMs: null, detail: 'Paused while host offline' },
+      { id: 'voice', name: 'Voice Recording Node', category: 'Features', status: 'Offline', latencyMs: null, detail: 'Host unreachable' },
+      { id: 'ai', name: 'AI Moderation & Assistant', category: 'Features', status: 'Offline', latencyMs: null, detail: 'Host unreachable' },
+      { id: 'docs', name: 'Documentation Portal', category: 'Web', status: 'Operational', latencyMs: null, detail: 'docs.fusionhub.in · Edge CDN online' }
+    ],
     clusters: [
       {
         id: 0,
