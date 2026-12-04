@@ -139,7 +139,7 @@ export const PrivacyPage = () => {
                   <Mail className="w-5 h-5" /> 8. Grievance Officer &amp; Privacy Contact
                 </Typography>
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-                  <p className="text-white/80"><strong>Data Protection &amp; Grievance Officer:</strong> {LEGAL_ENTITY_NAME}</p>
+                  <p className="text-white/80"><strong>Data Protection &amp; Grievance Desk:</strong> {BUSINESS_NAME}</p>
                   <p className="text-white/80"><strong>Official Business:</strong> {BUSINESS_NAME}</p>
                   <p className="text-white/80"><strong>Privacy &amp; Data Inquiries:</strong> <a href={`mailto:${SUPPORT_EMAIL}`} className="text-blue-400 hover:underline">{SUPPORT_EMAIL}</a></p>
                 </div>

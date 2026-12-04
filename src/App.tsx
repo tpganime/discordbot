@@ -16,6 +16,7 @@ import { InsiderPage } from './pages/InsiderPage';
 import { CustomCursor } from './components/CustomCursor';
 import { ComparisonTable } from './components/ComparisonTable';
 import { FAQSection } from './components/FAQSection';
+import { WinterFrostEffect } from './components/WinterFrostEffect';
 import { DISCORD_INVITE_URL } from './constants';
 
 const HomePage = () => (
@@ -103,6 +104,7 @@ const App = () => {
 
         <div className="relative z-10">
           <CustomCursor />
+          <WinterFrostEffect />
           <Nav />
           <Routes>
             <Route path="/" element={<HomePage />} />
