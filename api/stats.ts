@@ -69,7 +69,7 @@ export default async function handler(req: any, res: any) {
 
   const endpoints = [
     'https://panel.fusionhub.in/api/stats',
-    'http://th-us1.terohost.com:25626/api/stats'
+    'http://13.218.220.128/api/stats'
   ];
 
   const SHARD_CAPACITY = 1000;

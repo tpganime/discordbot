@@ -47,8 +47,7 @@ export const Hero = () => {
     const fetchLiveStats = async () => {
       const endpoints = [
         '/api/stats',
-        'https://panel.fusionhub.in/api/stats',
-        'http://th-us1.terohost.com:25626/api/stats'
+        'https://panel.fusionhub.in/api/stats'
       ];
 
       for (const endpoint of endpoints) {

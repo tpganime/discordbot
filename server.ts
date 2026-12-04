@@ -177,20 +177,26 @@ Guidelines:
 // API Route for Live Bot Stats
 app.get('/api/stats', async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3000);
-    const panelRes = await fetch('https://panel.fusionhub.in/api/stats', {
-      signal: controller.signal,
-      headers: { 'Accept': 'application/json' }
-    });
-    clearTimeout(timeoutId);
+  const endpoints = [
+    'https://panel.fusionhub.in/api/stats',
+    'http://13.218.220.128/api/stats'
+  ];
+  for (const url of endpoints) {
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const panelRes = await fetch(url, {
+        signal: controller.signal,
+        headers: { 'Accept': 'application/json' }
+      });
+      clearTimeout(timeoutId);
 
-    if (panelRes.ok) {
-      const data = await panelRes.json();
-      return res.json(data);
-    }
-  } catch(e) {}
+      if (panelRes.ok) {
+        const data = await panelRes.json();
+        return res.json(data);
+      }
+    } catch (_) {}
+  }
 
   res.json({
     online: true,

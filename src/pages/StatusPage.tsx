@@ -83,8 +83,7 @@ export const StatusPage = () => {
     try {
       const endpoints = [
         '/api/stats',
-        'https://panel.fusionhub.in/api/stats',
-        'http://th-us1.terohost.com:25626/api/stats'
+        'https://panel.fusionhub.in/api/stats'
       ];
 
       let data: BotStats | null = null;
