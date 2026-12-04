@@ -45,7 +45,7 @@ export const PrivacyPage = () => {
               Privacy <span className="text-blue-500">Policy</span>
             </Typography>
             <Typography variant="small" className="text-white/40 mb-10 block tracking-tight">
-              Effective Date: December 7, 2026 • Last Updated: December 7, 2026 • Compliant with Indian DPDP Act 2023, Razorpay &amp; Cashfree Merchant Guidelines
+              Effective Date: December 7, 2026 • Last Updated: December 4, 2026 • Compliant with Indian DPDP Act 2023, Razorpay &amp; Cashfree Merchant Guidelines
             </Typography>
             
             <div className="p-8 md:p-12 rounded-[32px] border border-white/10 bg-white/[0.03] backdrop-blur-3xl shadow-2xl space-y-8 text-white/80 text-sm leading-relaxed tracking-tight">

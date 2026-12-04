@@ -612,8 +612,8 @@ export const StatusPage = () => {
             className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 hover:border-blue-400/40 hover:bg-blue-500/5 transition-all flex items-center justify-between gap-3 group"
           >
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">SLA &amp; Runbook</span>
-              <span className="text-sm font-semibold text-blue-400 group-hover:text-blue-300">Docs &amp; Breach Runbook</span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40 block">Incident Response</span>
+              <span className="text-sm font-semibold text-blue-400 group-hover:text-blue-300">Service Status &amp; Incident Runbook</span>
             </div>
             <ExternalLink className="w-4 h-4 text-blue-400 shrink-0" />
           </a>

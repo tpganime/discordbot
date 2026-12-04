@@ -69,7 +69,7 @@ export const TermsPage = () => {
                 Terms of Service
               </Typography>
               <p className="text-sm text-white/50 tracking-tight">
-                Effective Date: December 7, 2026 • Last Updated: December 7, 2026 • Official Merchant: <strong>{LEGAL_ENTITY_NAME}</strong>
+                Effective Date: December 7, 2026 • Last Updated: December 4, 2026 • Official Merchant: <strong>{LEGAL_ENTITY_NAME}</strong>
               </p>
             </div>
 

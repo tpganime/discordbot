@@ -12,9 +12,9 @@ import { Flex } from '../components/ui/Flex';
 const updates = [
   {
     version: 'v4.2.0',
-    date: 'December 7, 2026 at 09:00 AM UTC',
+    date: 'December 4, 2026 at 09:00 AM UTC',
     title: 'Compliance Policies Update, Page-Specific Link Previews & Trial Safeguards',
-    description: 'Updated Terms of Service, Privacy Policy, Refund Policy, and Digital Delivery Policy effective December 7, 2026 to meet Razorpay and Cashfree RBI payment gateway standards, added dynamic per-page OG preview cards across every Fusion Hub URL, and enforced strict 1-Server Access limits, login requirements, and multi-tier rate limiting on free trials.',
+    description: 'Updated Terms of Service, Privacy Policy, Refund Policy, and Digital Delivery Policy (Last Updated: December 4, 2026; Effective Date: December 7, 2026) to meet Razorpay and Cashfree RBI payment gateway standards, added dynamic per-page OG preview cards across every Fusion Hub URL, and enforced strict 1-Server Access limits, login requirements, and multi-tier rate limiting on free trials.',
     type: 'Major',
     icon: ShieldCheck,
     color: 'text-blue-400',
@@ -37,7 +37,7 @@ const updates = [
     changes: [
       'Exclusive Slash Commands (/): All bot moderation, security, polling, voice recording, backup, and utility commands now use native Discord Slash Commands exclusively. Mentioning @FUSION BOT continues to power conversational SUNDAY AI chat.',
       'Dashboard Simplification: Removed custom prefix fields from server settings so administrators manage everything cleanly via Slash Commands and panel.fusionhub.in.',
-      'Dedicated Documentation Portal (docs.fusionhub.in): Centralized Terms of Service (docs.fusionhub.in/discord-bot/terms), Privacy Policy (docs.fusionhub.in/discord-bot/privacy), Slash Commands Notice (docs.fusionhub.in/discord-bot/notice), and Refund/Shipping/Breach Runbook docs.'
+      'Dedicated Documentation Portal (docs.fusionhub.in): Centralized Terms of Service (docs.fusionhub.in/discord-bot/terms), Privacy Policy (docs.fusionhub.in/discord-bot/privacy), Slash Commands Notice (docs.fusionhub.in/discord-bot/notice), and Refund/Shipping/Incident Runbook docs.'
     ]
   },
   {

@@ -85,7 +85,7 @@ export const AboutPage = () => {
                     <dd className="font-semibold text-white mt-0.5">{LEGAL_ENTITY_NAME}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-wider text-white/45">Registered Trade Name</dt>
+                    <dt className="text-xs uppercase tracking-wider text-white/45">Trade Name</dt>
                     <dd className="font-semibold text-white mt-0.5">{BUSINESS_NAME}</dd>
                   </div>
                   <div>
@@ -252,7 +252,7 @@ export const AboutPage = () => {
                   Shipping Policy
                 </a>
                 <a href={DOCS_RUNBOOK_URL} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white transition">
-                  Status &amp; Breach Runbook
+                  Service Status &amp; Incident Runbook
                 </a>
                 <a href={DOCS_URL} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white transition">
                   Documentation 2.0
