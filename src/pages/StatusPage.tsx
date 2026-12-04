@@ -35,7 +35,7 @@ import { Container } from '../components/ui/Container';
 import { Typography } from '../components/ui/Typography';
 import { Button } from '../components/ui/Button';
 import { Flex } from '../components/ui/Flex';
-import { DISCORD_INVITE_URL, DASHBOARD_URL, DOCS_URL } from '../constants';
+import { DISCORD_INVITE_URL, DASHBOARD_URL, DOCS_RUNBOOK_URL } from '../constants';
 
 interface ShardData {
   id: number;
@@ -605,7 +605,7 @@ export const StatusPage = () => {
           </div>
 
           <a
-            href={`${DOCS_URL}/discord-bot/status`}
+            href={DOCS_RUNBOOK_URL}
             target="_blank"
             rel="noreferrer"
             className="px-5 py-4 rounded-[20px] bg-white/[0.02] border border-white/10 hover:border-blue-400/40 hover:bg-blue-500/5 transition-all flex items-center justify-between gap-3 group"
