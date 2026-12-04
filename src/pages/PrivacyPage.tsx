@@ -64,7 +64,7 @@ export const PrivacyPage = () => {
                   <Database className="w-5 h-5" /> 2. Information We Collect
                 </Typography>
                 <div className="space-y-2 text-white/70">
-                  <p>• <strong>Discord Account Data:</strong> Discord User ID, username, discriminator, and avatar when you authenticate via Discord OAuth2 to access the web panel.</p>
+                  <p>• <strong>Discord Account Data:</strong> Discord User ID, username, discriminator, avatar, and your Discord-connected email address (requested via OAuth2 <code>email</code> scope) when you authenticate via Discord OAuth2 to access the web panel.</p>
                   <p>• <strong>Server &amp; Channel Metadata:</strong> Discord Guild ID, channel IDs, role IDs, custom bot settings, welcome messages, and ticket configs necessary for bot features.</p>
                   <p>• <strong>Google Drive OAuth Tokens:</strong> Encrypted authorization tokens used exclusively to perform user-requested disaster recovery backups (<code>/nukebackup</code>). We never access, read, or monetize other files in your Google Drive.</p>
                   <p>• <strong>Transactional Data:</strong> Order IDs, billing email, amount, payment timestamp, and transaction status provided by RBI-authorized payment partners (Razorpay Software Private Limited, Cashfree Payments India Private Limited) or Patreon upon subscription purchase.</p>
@@ -93,7 +93,7 @@ export const PrivacyPage = () => {
                     <li>Deliver bot features (AutoMod, Reaction Roles, Welcome Cards, Ticket Systems).</li>
                     <li>Provision and authenticate premium subscription licenses across Discord shards.</li>
                     <li>Generate automated Google Drive server disaster snapshots upon admin execution.</li>
-                    <li>Provide customer support, billing resolution, and notify users of critical security updates.</li>
+                    <li>Provide customer support, billing resolution, and notify server owners of critical security or legal policy updates (via Bot DM and alert@fusionhub.in).</li>
                   </ul>
                 </div>
               </section>
