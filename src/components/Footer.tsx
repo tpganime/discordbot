@@ -27,6 +27,12 @@ import {
   YOUTUBE_URL, 
   SUPPORT_EMAIL, 
   DASHBOARD_URL, 
+  DOCS_URL,
+  DOCS_TERMS_URL,
+  DOCS_PRIVACY_URL,
+  DOCS_NOTICE_URL,
+  DOCS_REFUND_URL,
+  DOCS_SHIPPING_URL,
   GITHUB_URL,
   TOPGG_URL,
   LEGAL_ENTITY_NAME,
@@ -113,6 +119,8 @@ export const Footer = () => {
               <li><Link to="/status" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400"></span> Bot Shard Status</Link></li>
               <li><a href={TOPGG_URL} target="_blank" rel="noreferrer" className="text-[#ff3366] hover:text-[#ff668f] transition-colors flex items-center gap-1.5 font-semibold"><span>⭐</span> Vote on Top.gg <ExternalLink className="w-3 h-3" /></a></li>
               <li><Link to="/updates" className="text-white/50 hover:text-white transition-colors">Updates &amp; Changelog</Link></li>
+              <li><a href={DOCS_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5">Documentation <ExternalLink className="w-3 h-3" /></a></li>
+              <li><a href={DOCS_NOTICE_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5">Slash Notice <ExternalLink className="w-3 h-3" /></a></li>
               <li><a href={DASHBOARD_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5">Web Dashboard <ExternalLink className="w-3 h-3" /></a></li>
             </ul>
           </div>
@@ -121,8 +129,10 @@ export const Footer = () => {
             <Typography variant="h4" weight="bold" className="mb-6 text-sm uppercase tracking-wider text-white">Legal &amp; Support</Typography>
             <ul className="space-y-3 text-sm">
               <li><Link to="/status" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><Activity className="w-3.5 h-3.5 text-emerald-400" /> Real-Time Status</Link></li>
-              <li><Link to="/terms" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-blue-400" /> Terms of Service</Link></li>
-              <li><Link to="/privacy" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-blue-400" /> Privacy Policy</Link></li>
+              <li><a href={DOCS_TERMS_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-blue-400" /> Terms of Service <ExternalLink className="w-3 h-3" /></a></li>
+              <li><a href={DOCS_PRIVACY_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-blue-400" /> Privacy Policy <ExternalLink className="w-3 h-3" /></a></li>
+              <li><a href={DOCS_REFUND_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-blue-400" /> Refund Policy <ExternalLink className="w-3 h-3" /></a></li>
+              <li><a href={DOCS_SHIPPING_URL} className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><FileText className="w-3.5 h-3.5 text-blue-400" /> Shipping Policy <ExternalLink className="w-3 h-3" /></a></li>
               <li><a href={SUPPORT_SERVER_URL} target="_blank" rel="noreferrer" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5 text-blue-400" /> Discord Support <ExternalLink className="w-3 h-3" /></a></li>
               <li><a href={TOPGG_URL} target="_blank" rel="noreferrer" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><Star className="w-3.5 h-3.5 text-yellow-400" /> Review on Top.gg <ExternalLink className="w-3 h-3" /></a></li>
             </ul>
@@ -154,8 +164,10 @@ export const Footer = () => {
         <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
           <p>© 2026 {BUSINESS_NAME}. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-white transition">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition">Terms of Service</Link>
+            <a href={DOCS_URL} className="hover:text-white transition">Docs</a>
+            <a href={DOCS_NOTICE_URL} className="hover:text-white transition">Slash Notice</a>
+            <a href={DOCS_PRIVACY_URL} className="hover:text-white transition">Privacy Policy</a>
+            <a href={DOCS_TERMS_URL} className="hover:text-white transition">Terms of Service</a>
             <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition">Support</a>
           </div>
         </div>

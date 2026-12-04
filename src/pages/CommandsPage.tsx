@@ -206,27 +206,6 @@ export const commandCategories = [
       { name: '/suggestion', usage: '<suggestion>', description: 'Submit a feature suggestion or bug report directly to the developers.' },
       { name: '/admin', usage: '', description: 'Quick access link to bot administration controls.' },
     ]
-  },
-  {
-    name: 'Anime Social Actions',
-    icon: Sparkles,
-    color: 'text-pink-400',
-    bg: 'bg-pink-500/10',
-    badge: 'Text / Mention Prefix',
-    commands: [
-      { name: '?hug / @mention hug', usage: '@user', description: 'Embrace someone with a wholesome dynamic anime GIF.' },
-      { name: '?kiss / @mention kiss', usage: '@user', description: 'Send a romantic anime kiss GIF to someone.' },
-      { name: '?slap / @mention slap', usage: '@user', description: 'Playfully slap someone with an energetic anime GIF.' },
-      { name: '?pat / @mention pat', usage: '@user', description: 'Gently headpat someone with an adorable anime GIF.' },
-      { name: '?cuddle / @mention cuddle', usage: '@user', description: 'Snuggle up and cuddle someone with a sweet anime GIF.' },
-      { name: '?dance / @mention dance', usage: '', description: 'Bust out happy dance moves with a lively anime GIF.' },
-      { name: '?blush / @mention blush', usage: '', description: 'Show your embarrassment with a cute blushing anime GIF.' },
-      { name: '?cry / @mention cry', usage: '', description: 'Express sadness or emotional tears with an anime GIF.' },
-      { name: '?bonk / @mention bonk', usage: '@user', description: 'Send someone to horny jail with a classic anime bonk GIF.' },
-      { name: '?yeet / @mention yeet', usage: '@user', description: 'Yeet someone into orbit with a comedic anime GIF.' },
-      { name: '?highfive / @mention highfive', usage: '@user', description: 'Celebrate team victories with an epic high-five GIF.' },
-      { name: '?pout / @mention pout', usage: '', description: 'Pout cutely when you do not get your way.' },
-    ]
   }
 ];
 
@@ -287,7 +266,8 @@ export const CommandsPage = () => {
                 Official <span className="text-blue-500">Commands</span> Catalog
               </Typography>
               <Typography variant="lead" className="max-w-2xl mx-auto text-white/60 text-base sm:text-lg tracking-[-0.012em]">
-                Explore the complete suite of 80 official slash commands and interactive anime social actions.
+                Explore the complete suite of native Slash Commands (<code>/</code>). Legacy prefix and <code>@mention</code> commands have been retired —{' '}
+                <a href="https://docs.fusionhub.in/discord-bot/notice" target="_blank" rel="noreferrer" className="text-blue-400 underline hover:text-blue-300">read the Notice</a>.
               </Typography>
             </motion.div>
 

@@ -6,7 +6,7 @@ import { Button } from './ui/Button';
 import { Container } from './ui/Container';
 import { Flex } from './ui/Flex';
 import { Typography } from './ui/Typography';
-import { APP_NAME, DISCORD_INVITE_URL, LOGO_URL, DASHBOARD_URL } from '../constants';
+import { APP_NAME, DISCORD_INVITE_URL, LOGO_URL, DASHBOARD_URL, DOCS_URL } from '../constants';
 
 export const Nav = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -74,6 +74,7 @@ export const Nav = () => {
               Insider
             </Link>
             <Link to="/commands" className="text-[13.5px] font-medium text-white/60 hover:text-white transition-colors duration-200">Commands</Link>
+            <a href={DOCS_URL} target="_blank" rel="noreferrer" className="text-[13.5px] font-medium text-white/60 hover:text-white transition-colors duration-200">Docs</a>
             <Link to="/updates" className="text-[13.5px] font-medium text-white/60 hover:text-white transition-colors duration-200">Updates</Link>
             <Link to="/status" className="text-[13.5px] font-medium text-white/60 hover:text-white transition-colors duration-200 flex items-center gap-1.5">
               <span className={`w-2 h-2 rounded-full ${isBotOnline ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-rose-500'}`}></span>
@@ -128,6 +129,7 @@ export const Nav = () => {
             Insider Program
           </Link>
           <Link to="/commands" onClick={() => setIsOpen(false)} className="text-base font-semibold text-white/70 hover:text-white py-1">Commands</Link>
+          <a href={DOCS_URL} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="text-base font-semibold text-white/70 hover:text-white py-1">Docs</a>
           <Link to="/updates" onClick={() => setIsOpen(false)} className="text-base font-semibold text-white/70 hover:text-white py-1">Updates</Link>
           <Link to="/status" onClick={() => setIsOpen(false)} className="text-base font-semibold text-white/70 hover:text-white flex items-center gap-2 py-1">
             <span className={`w-2 h-2 rounded-full ${isBotOnline ? 'bg-emerald-400' : 'bg-rose-500'}`}></span>

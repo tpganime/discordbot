@@ -90,13 +90,26 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/docs", "destination": "https://docs.fusionhub.in/", "permanent": false },
+    { "source": "/developers", "destination": "https://docs.fusionhub.in/discord-bot/api", "permanent": false },
+    { "source": "/notice", "destination": "https://docs.fusionhub.in/discord-bot/notice", "permanent": false },
+    { "source": "/terms", "destination": "https://docs.fusionhub.in/discord-bot/terms", "permanent": true },
+    { "source": "/terms-of-service", "destination": "https://docs.fusionhub.in/discord-bot/terms", "permanent": true },
+    { "source": "/privacy", "destination": "https://docs.fusionhub.in/discord-bot/privacy", "permanent": true },
+    { "source": "/privacy-policy", "destination": "https://docs.fusionhub.in/discord-bot/privacy", "permanent": true },
+    { "source": "/refund", "destination": "https://docs.fusionhub.in/discord-bot/refund-policy", "permanent": true },
+    { "source": "/refund-policy", "destination": "https://docs.fusionhub.in/discord-bot/refund-policy", "permanent": true },
+    { "source": "/shipping", "destination": "https://docs.fusionhub.in/discord-bot/shipping-policy", "permanent": true },
+    { "source": "/shipping-policy", "destination": "https://docs.fusionhub.in/discord-bot/shipping-policy", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
     {
-      "source": "/(commands|privacy|terms|updates|status|features|docs|developers|about|contact|refund|shipping|insider|insider-program|fd|kaito|rosewood|qlynk|invite/.*|join/.*)",
+      "source": "/(commands|updates|status|features|about|contact|insider|insider-program|fd|kaito|rosewood|qlynk|invite/.*|join/.*)",
       "destination": "/index.html"
     }
   ]

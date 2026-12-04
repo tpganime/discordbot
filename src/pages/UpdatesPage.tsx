@@ -11,6 +11,21 @@ import { Flex } from '../components/ui/Flex';
 
 const updates = [
   {
+    version: 'v4.1.0',
+    date: 'December 4, 2026 at 11:00 AM UTC',
+    title: 'Native Slash Commands (/) Transition & Unified Documentation Hub',
+    description: 'Retired all traditional text prefix commands (!, ?, custom prefixes) and legacy @mention command triggers to operate exclusively on Discord native Slash Commands (/), while migrating all documentation, Terms of Service, Privacy Policy, and legal policies to docs.fusionhub.in.',
+    type: 'Major',
+    icon: Terminal,
+    color: 'text-emerald-400',
+    bg: 'bg-emerald-500/10',
+    changes: [
+      'Exclusive Slash Commands (/): All bot moderation, security, polling, voice recording, backup, and utility commands now use native Discord Slash Commands exclusively. Mentioning @FUSION BOT continues to power conversational SUNDAY AI chat.',
+      'Dashboard Simplification: Removed custom prefix fields from server settings so administrators manage everything cleanly via Slash Commands and panel.fusionhub.in.',
+      'Dedicated Documentation Portal (docs.fusionhub.in): Centralized Terms of Service (docs.fusionhub.in/discord-bot/terms), Privacy Policy (docs.fusionhub.in/discord-bot/privacy), Slash Commands Notice (docs.fusionhub.in/discord-bot/notice), and Refund/Shipping/Breach Runbook docs.'
+    ]
+  },
+  {
     version: 'v4.0.0',
     date: 'October 29, 2026 at 07:15 AM UTC',
     title: 'Model Context Protocol (MCP) AI Connect, Visual Embed Studio & Automation Suite',
