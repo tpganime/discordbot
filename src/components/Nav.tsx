@@ -55,17 +55,17 @@ export const Nav = () => {
       className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-[78rem] rounded-full border shadow-[0_12px_40px_-10px_rgba(0,0,0,0.7)] transition-all duration-300"
     >
       <Container size="xl">
-        <Flex justify="between" className="h-[54px] px-3 sm:px-5 gap-2">
-          <Flex gap={3} className="shrink-0">
+        <div className="h-[54px] px-3 sm:px-5 flex items-center justify-between gap-2 w-full">
+          <div className="flex items-center gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-xl overflow-hidden border border-white/15 shadow-sm group-hover:scale-105 transition-transform duration-200">
                 <img src={LOGO_URL} alt="Fusion Bot" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               </div>
-              <span className="font-display text-[16px] lg:text-[17px] font-bold tracking-[-0.02em] text-white whitespace-nowrap">{APP_NAME}</span>
+              <span className="font-display text-[15px] lg:text-[17px] font-bold tracking-[-0.02em] text-white whitespace-nowrap">{APP_NAME}</span>
             </Link>
-          </Flex>
+          </div>
 
-          <Flex gap={3} className="hidden md:flex items-center lg:gap-5">
+          <div className="hidden md:flex items-center gap-3 lg:gap-5">
             <Link
               to="/"
               className={`text-[13px] font-medium transition-colors duration-200 inline-flex items-center gap-1 whitespace-nowrap ${
@@ -91,9 +91,9 @@ export const Nav = () => {
               <span className={`w-2 h-2 rounded-full ${isBotOnline ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-rose-500'}`}></span>
               <span>Status</span>
             </Link>
-          </Flex>
+          </div>
 
-          <Flex gap={2} className="hidden md:flex items-center shrink-0">
+          <div className="hidden md:flex items-center gap-2 shrink-0">
             <Button 
               variant="secondary" 
               size="sm" 
@@ -111,7 +111,7 @@ export const Nav = () => {
             >
               Add to Discord
             </Button>
-          </Flex>
+          </div>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -120,7 +120,7 @@ export const Nav = () => {
           >
             {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
-        </Flex>
+        </div>
       </Container>
 
       {/* Mobile Drawer */}
