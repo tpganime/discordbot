@@ -429,3 +429,13 @@ progress.loading-spinner:indeterminate {
     --arc-end: 372deg;
   }
 }
+
+.back-to-top {
+  transition: opacity 0.22s ease, translate 0.22s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: opacity 0.05s linear;
+  }
+}

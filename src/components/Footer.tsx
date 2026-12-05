@@ -29,7 +29,8 @@ import {
   MAIL_ALT_EMAIL,
   OFFICIAL_PHONE,
   PHYSICAL_ADDRESS,
-  DASHBOARD_URL, 
+  DASHBOARD_URL,
+  TEMPLATES_URL,
   DOCS_URL,
   DOCS_TERMS_URL,
   DOCS_PRIVACY_URL,
@@ -44,7 +45,7 @@ import {
 
 export const Footer = () => {
   return (
-    <footer className="relative bg-black border-t border-white/5 pt-20 pb-16 overflow-hidden">
+    <footer className="relative bg-black border-t border-white/5 pt-20 pb-24 sm:pb-20 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/5 blur-[120px] rounded-full" />
@@ -117,6 +118,7 @@ export const Footer = () => {
             <Typography variant="h4" weight="bold" className="mb-6 text-sm uppercase tracking-wider text-white">Product</Typography>
             <ul className="space-y-3 text-sm">
               <li><a href="/#features" className="text-white/50 hover:text-white transition-colors">Features</a></li>
+              <li><a href={TEMPLATES_URL} className="text-indigo-300 hover:text-indigo-200 transition-colors flex items-center gap-1.5 font-medium">Server Templates <ExternalLink className="w-3 h-3" /></a></li>
               <li><Link to="/insider" className="text-cyan-400/90 hover:text-cyan-300 transition-colors flex items-center gap-1.5 font-medium"><span>💎</span> Insider Program</Link></li>
               <li><Link to="/commands" className="text-white/50 hover:text-white transition-colors">Commands</Link></li>
               <li><Link to="/status" className="text-white/50 hover:text-white transition-colors flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400"></span> Bot Shard Status</Link></li>
