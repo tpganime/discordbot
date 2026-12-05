@@ -11,6 +11,7 @@ export const PHYSICAL_ADDRESS = 'Near Anjar-Adipur Highway, Adipur / Anjar, Kutc
 export const SUPPORT_HOURS = '10:00 AM – 8:00 PM IST (Mon - Sat) | 24/7 Discord Live Support';
 export const DISCORD_INVITE_URL = 'https://discord.com/oauth2/authorize?client_id=1485375910562758967&permissions=8&integration_type=0&scope=bot';
 export const DASHBOARD_URL = 'https://panel.fusionhub.in/dashboard';
+export const TEMPLATES_ENABLED = false;
 export const TEMPLATES_URL = 'https://panel.fusionhub.in/templates';
 export const PREMIUM_URL = 'https://panel.fusionhub.in/premium';
 export const DOCS_URL = 'https://docs.fusionhub.in/discord-bot/home';

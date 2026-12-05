@@ -21,6 +21,7 @@ import { FAQSection } from './components/FAQSection';
 import { WinterFrostEffect } from './components/WinterFrostEffect';
 import {
   DISCORD_INVITE_URL,
+  TEMPLATES_ENABLED,
   TEMPLATES_URL,
   DOCS_URL,
   DOCS_TERMS_URL,
@@ -149,7 +150,7 @@ const App = () => {
             <Route path="/terms-of-service" element={<ExternalRedirect to={DOCS_TERMS_URL} />} />
             <Route path="/notice" element={<ExternalRedirect to={DOCS_NOTICE_URL} />} />
             <Route path="/docs" element={<ExternalRedirect to={DOCS_URL} />} />
-            <Route path="/templates" element={<ExternalRedirect to={TEMPLATES_URL} />} />
+            <Route path="/templates" element={TEMPLATES_ENABLED ? <ExternalRedirect to={TEMPLATES_URL} /> : <HomePage />} />
             <Route path="/developers" element={<ExternalRedirect to="https://docs.fusionhub.in/discord-bot/api" />} />
             <Route path="/refund" element={<ExternalRedirect to={DOCS_REFUND_URL} />} />
             <Route path="/refund-policy" element={<ExternalRedirect to={DOCS_REFUND_URL} />} />

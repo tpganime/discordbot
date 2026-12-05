@@ -5,7 +5,7 @@ import { Menu, X, Home, LayoutDashboard, Sparkles, Layers } from 'lucide-react';
 import { Button } from './ui/Button';
 import { Flex } from './ui/Flex';
 import { Typography } from './ui/Typography';
-import { APP_NAME, DISCORD_INVITE_URL, LOGO_URL, DASHBOARD_URL, DOCS_URL, TEMPLATES_URL } from '../constants';
+import { APP_NAME, DISCORD_INVITE_URL, LOGO_URL, DASHBOARD_URL, DOCS_URL, TEMPLATES_ENABLED, TEMPLATES_URL } from '../constants';
 import { fetchSharedLiveStats } from '../utils/liveStatsClient';
 
 export const Nav = () => {
@@ -74,10 +74,12 @@ export const Nav = () => {
               <span>Home</span>
             </Link>
             <a href="/#features" className="text-[12.5px] xl:text-[13px] font-medium text-white/60 hover:text-white transition-colors duration-200 whitespace-nowrap">Features</a>
-            <a href={TEMPLATES_URL} className="text-[12.5px] xl:text-[13px] font-medium text-indigo-300 hover:text-indigo-200 transition-colors duration-200 inline-flex items-center gap-1 whitespace-nowrap">
-              <Layers className="w-3.5 h-3.5" />
-              <span>Templates</span>
-            </a>
+            {TEMPLATES_ENABLED && (
+              <a href={TEMPLATES_URL} className="text-[12.5px] xl:text-[13px] font-medium text-indigo-300 hover:text-indigo-200 transition-colors duration-200 inline-flex items-center gap-1 whitespace-nowrap">
+                <Layers className="w-3.5 h-3.5" />
+                <span>Templates</span>
+              </a>
+            )}
             <Link to="/insider" className="text-[12.5px] xl:text-[13px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors duration-200 inline-flex items-center gap-1 whitespace-nowrap">
               <Sparkles className="w-3 h-3 text-cyan-400" />
               <span>Insider</span>
@@ -136,10 +138,12 @@ export const Nav = () => {
             Home
           </Link>
           <a href="/#features" onClick={() => setIsOpen(false)} className="text-base font-semibold text-white/70 hover:text-white py-1">Features</a>
-          <a href={TEMPLATES_URL} onClick={() => setIsOpen(false)} className="text-base font-semibold text-indigo-300 hover:text-indigo-200 flex items-center gap-2 py-1">
-            <Layers className="w-4 h-4 text-indigo-400" />
-            Server Templates
-          </a>
+          {TEMPLATES_ENABLED && (
+            <a href={TEMPLATES_URL} onClick={() => setIsOpen(false)} className="text-base font-semibold text-indigo-300 hover:text-indigo-200 flex items-center gap-2 py-1">
+              <Layers className="w-4 h-4 text-indigo-400" />
+              Server Templates
+            </a>
+          )}
           <Link to="/insider" onClick={() => setIsOpen(false)} className="text-base font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-2 py-1">
             <Sparkles className="w-4 h-4 text-cyan-400" />
             Insider Program
