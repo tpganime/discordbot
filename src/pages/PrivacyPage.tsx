@@ -45,7 +45,7 @@ export const PrivacyPage = () => {
               Privacy <span className="text-blue-500">Policy</span>
             </Typography>
             <Typography variant="small" className="text-white/40 mb-10 block tracking-tight">
-              Effective Date: December 7, 2026 • Last Updated: December 4, 2026 • Compliant with Indian DPDP Act 2023, Razorpay &amp; Cashfree Merchant Guidelines
+              Effective Date: December 7, 2026 • Last Updated: December 10, 2026 • Compliant with Indian DPDP Act 2023 and PCI-DSS Standards
             </Typography>
             
             <div className="p-8 md:p-12 rounded-[32px] border border-white/10 bg-white/[0.03] backdrop-blur-3xl shadow-2xl space-y-8 text-white/80 text-sm leading-relaxed tracking-tight">
@@ -67,18 +67,18 @@ export const PrivacyPage = () => {
                   <p>• <strong>Discord Account Data:</strong> Discord User ID, username, discriminator, avatar, and your Discord-connected email address (requested via OAuth2 <code>email</code> scope) when you authenticate via Discord OAuth2 to access the web panel.</p>
                   <p>• <strong>Server &amp; Channel Metadata:</strong> Discord Guild ID, channel IDs, role IDs, custom bot settings, welcome messages, and ticket configs necessary for bot features.</p>
                   <p>• <strong>Google Drive OAuth Tokens:</strong> Encrypted authorization tokens used exclusively to perform user-requested disaster recovery backups (<code>/nukebackup</code>). We never access, read, or monetize other files in your Google Drive.</p>
-                  <p>• <strong>Transactional Data:</strong> Order IDs, billing email, amount, payment timestamp, and transaction status provided by RBI-authorized payment partners (Razorpay Software Private Limited, Cashfree Payments India Private Limited) or Patreon upon subscription purchase.</p>
+                  <p>• <strong>Transactional Data:</strong> Order IDs, billing email, amount, payment timestamp, and transaction status provided by authorized payment partners upon paid subscription checkout.</p>
                 </div>
               </section>
 
               <section className="space-y-3">
                 <Typography variant="h4" weight="bold" className="text-blue-400 flex items-center gap-2 text-lg">
-                  <CreditCard className="w-5 h-5" /> 3. Payment Processing (Razorpay, Cashfree &amp; Patreon)
+                  <CreditCard className="w-5 h-5" /> 3. Payment Processing (Upcoming Gateways)
                 </Typography>
                 <div className="p-4 rounded-2xl bg-blue-950/30 border border-blue-500/20 space-y-2">
                   <p className="text-white/90 font-semibold">🔒 PCI-DSS Level 1 Compliant Payment Processing</p>
                   <p className="text-xs text-white/70 leading-relaxed">
-                    Domestic INR payment processing is configured for RBI-authorized payment gateways <strong>Razorpay Software Private Limited</strong> and <strong>Cashfree Payments India Private Limited</strong> (currently completing merchant review / Coming Soon), and USD plans are handled via <strong>Patreon</strong>. {BUSINESS_NAME} <strong>NEVER collects, stores, or processes</strong> sensitive financial credentials such as credit/debit card numbers, CVVs, net banking passwords, or UPI PINs.
+                    All paid checkout options — Global Membership Checkout (USD), India Payment Gateway (INR / UPI / Cards), and US / Global Direct Payment Gateway (Cards / Wallets) — are currently marked <strong>Coming Soon</strong>. {BUSINESS_NAME} <strong>NEVER collects, stores, or processes</strong> sensitive financial credentials such as credit/debit card numbers, CVVs, net banking passwords, or UPI PINs.
                   </p>
                 </div>
               </section>
@@ -107,7 +107,7 @@ export const PrivacyPage = () => {
                 </Typography>
                 <ul className="list-disc list-inside space-y-1 pl-2 text-white/60 text-xs">
                   <li><strong>Discord API:</strong> For gateway websocket communication and command routing.</li>
-                  <li><strong>Razorpay, Cashfree Payments &amp; Patreon:</strong> For payment gateway processing, tax verification, and invoice generation.</li>
+                  <li><strong>Authorized Payment Partners:</strong> For upcoming global &amp; Indian subscription billing, tax verification, and invoice generation (currently Coming Soon).</li>
                   <li><strong>Google Drive API:</strong> For user-directed automated server snapshots.</li>
                 </ul>
               </section>

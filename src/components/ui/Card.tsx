@@ -16,7 +16,7 @@ export const Card = ({ className, variant = 'glass', children, ...props }: CardP
   return (
     <div
       className={cn(
-        'rounded-[28px] border p-7 sm:p-8 transition-all duration-300 ease-out',
+        'rounded-[28px] border p-7 sm:p-8 transition-transform duration-300 ease-out',
         variants[variant],
         className
       )}

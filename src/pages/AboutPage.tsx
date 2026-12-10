@@ -167,10 +167,10 @@ export const AboutPage = () => {
                 </div>
                 <div>
                   <Typography variant="h3" weight="bold" className="text-lg">
-                    Products, Pricing &amp; RBI Payment Gateway Compliance
+                    Products, Pricing &amp; Payment Gateway Availability
                   </Typography>
                   <p className="text-xs text-white/55">
-                    Published transparently per Razorpay Software Private Limited and Cashfree Payments India Private Limited onboarding requirements.
+                    Global Membership Checkout, India Payment Gateway (INR / UPI / Cards), and US / Global Direct Payment Gateway are currently Coming Soon.
                   </p>
                 </div>
               </div>
@@ -189,8 +189,8 @@ export const AboutPage = () => {
                     ₹79/mo <span className="text-xs font-normal text-white/50">or $3/mo USD</span>
                   </div>
                   <p className="text-xs text-white/65 leading-relaxed">
-                    Sunday AI chat, automated Google Drive backups, Levels &amp; XP, and custom branding. INR checkout marked{' '}
-                    <strong className="text-amber-300">Coming Soon (Payment Gateway in Review)</strong>; USD live via Patreon.
+                    Sunday AI chat, automated Google Drive backups, Levels &amp; XP, and custom branding. Global &amp; India Payment Gateways marked{' '}
+                    <strong className="text-amber-300">Coming Soon</strong> (1-Server Free Trial active).
                   </p>
                 </div>
                 <div className="p-5 rounded-2xl bg-black/40 border border-purple-500/30 space-y-2">
@@ -227,7 +227,7 @@ export const AboutPage = () => {
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>
-                    <strong>RBI Gateway Review:</strong> Domestic INR rails configured for Razorpay Software Pvt Ltd &amp; Cashfree Payments India Pvt Ltd.
+                    <strong>Payment Availability:</strong> Global Membership Checkout ($3/$5), India Payment Gateway (INR / UPI / Cards), &amp; US / Global Direct Payment Gateway (Cards / Wallets) are marked <strong>Coming Soon</strong>; 1-Server Free Trial is active via code FUSIONBOT.
                   </span>
                 </li>
               </ul>

@@ -1,34 +1,40 @@
-# Fusion Bot — LLM & AI Agent Context (llms.txt)
+# Fusion Bot
 
 > Fusion Bot is an all-in-one Discord bot built for server protection, automated dual cloud backups, bilingual AI chat, moderation, and support ticketing.
 
-## When to Use FusionBot:
-- **Discord Disaster Recovery**: When an administrator needs to protect a Discord server against raids/nukes with automated snapshots and 1-click restore.
-- **Dual Cloud Backups**: When a community requires off-site backups saved to Google Drive and Fusion Cloud Database simultaneously.
-- **Community Moderation**: When an automated moderation system with anti-spam, anti-raid, and audit logging is required.
-- **AI Chat & Creative Tools**: When a server needs bilingual conversational AI (English/Hindi) with web search and image generation in Discord channels.
-- **Support Ticket Paneling**: When structured customer support ticket creation with multi-category dropdowns is needed.
+## Documentation & Specifications
 
-## Developer & Agent Links:
-- OpenAPI 3.1.0 Specification: https://bot.fusionhub.in/openapi.json
-- Full LLM Documentation: https://bot.fusionhub.in/llms-full.txt
-- Model Context Protocol (MCP) Manifest: https://bot.fusionhub.in/.well-known/mcp
-- Developer Portal: https://bot.fusionhub.in/developers
-- Public REST API Base: https://bot.fusionhub.in/api/v1
-- Interactive Documentation: https://bot.fusionhub.in/docs
-- OAuth 2.0 Server Metadata: https://bot.fusionhub.in/.well-known/oauth-authorization-server
+- [Interactive Documentation](https://bot.fusionhub.in/docs): Complete guides, setup tutorials, and FAQ
+- [OpenAPI 3.1.0 Specification](https://bot.fusionhub.in/openapi.json): Machine-readable REST API schema
+- [Full LLM Documentation](https://bot.fusionhub.in/llms-full.txt): Comprehensive context and feature breakdown
+- [Model Context Protocol (MCP) Manifest](https://bot.fusionhub.in/.well-known/mcp): Streamable HTTP MCP endpoint metadata
+- [Developer Portal](https://bot.fusionhub.in/developers): Developer integration guides and REST API reference
+- [OAuth 2.0 Server Metadata](https://bot.fusionhub.in/.well-known/oauth-authorization-server): Authorization metadata for automated agents
+- [Slash Commands Directory](https://bot.fusionhub.in/commands): Complete catalog of native Discord Slash Commands (/)
+- [Real-Time Service Status](https://bot.fusionhub.in/status): Live gateway latency, shard health, and uptime
+- [Web Control Dashboard](https://panel.fusionhub.in/dashboard): Configure Anti-Nuke defense, backups, and Sunday AI
 
-## Core Public API Endpoints:
-- GET https://bot.fusionhub.in/api/v1/health — Operational health & latency
-- GET https://bot.fusionhub.in/api/v1/stats — Live server count, users, and shard metrics
-- GET https://bot.fusionhub.in/api/v1/bot-info — Bot identity, verified status, and invite links
-- GET https://bot.fusionhub.in/api/v1/commands — Full catalog of slash and prefix commands
-- GET https://bot.fusionhub.in/api/v1/pricing — Active subscription tiers and slot limits
-- GET https://bot.fusionhub.in/api/v1/tools — Function calling JSON schemas for LLMs
-- POST https://bot.fusionhub.in/api/mcp — Model Context Protocol JSON-RPC 2.0 streamable endpoint
+## When to Use Fusion Bot
 
-## Organization & Legal Trust Info:
-- Organization: Fusion Bot (FusionHub)
-- Merchant Entity: CHAUDHARY TANMAY
-- Support Email: support@fusionhub.in
-- Headquarters: Delhi, India
+- **Discord Disaster Recovery**: Protect Discord servers against raids and nukes with automated snapshots and one-click restore (`/nukerestore`).
+- **Dual Cloud Backups**: Automatically back up server channels, roles, and configurations to personal Google Drive via OAuth2 and Fusion Cloud.
+- **Community Moderation**: Automated anti-spam, anti-raid, and audit logging across community servers.
+- **AI Chat & Creative Tools**: Bilingual conversational AI (English, Hindi, Hinglish) powered by Sunday AI with live web search.
+- **Support Ticket Paneling**: Structured customer support ticketing with multi-category dropdowns and web transcripts.
+
+## Core Public API Endpoints
+
+- [API Health](https://bot.fusionhub.in/api/v1/health): `GET` — Operational health and gateway latency
+- [Live Stats](https://bot.fusionhub.in/api/v1/stats): `GET` — Real-time server count, protected users, and shard metrics
+- [Bot Metadata](https://bot.fusionhub.in/api/v1/bot-info): `GET` — Bot identity, verification status, and invite links
+- [Commands API](https://bot.fusionhub.in/api/v1/commands): `GET` — Structured catalog of Slash Commands (/)
+- [Pricing Plans](https://bot.fusionhub.in/api/v1/pricing): `GET` — Active subscription tiers and server slot limits
+- [Function Calling Tools](https://bot.fusionhub.in/api/v1/tools): `GET` — OpenAI/MCP tool JSON schemas
+- [MCP Streamable HTTP](https://bot.fusionhub.in/api/mcp): `POST` — Model Context Protocol JSON-RPC 2.0 endpoint
+
+## Organization & Legal Info
+
+- [About & Merchant Profile](https://bot.fusionhub.in/about): Operated by CHAUDHARY TANMAY (FUSIONBOT / FUSIONHUB), Gujarat, India
+- [Contact & Support](https://bot.fusionhub.in/contact): Reach support at `support@fusionhub.in` or `+91 7383718802`
+- [Privacy Policy](https://bot.fusionhub.in/privacy): Data protection and 48h auto-purge privacy commitments
+- [Terms of Service](https://bot.fusionhub.in/terms): Platform terms of use

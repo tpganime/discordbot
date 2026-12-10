@@ -50,7 +50,7 @@ const routes = [
     file: 'about.html',
     url: 'https://bot.fusionhub.in/about',
     title: 'About Us & Merchant Profile | Fusion Bot (CHAUDHARY TANMAY)',
-    desc: 'Official legal entity, Gujarat India physical address, RBI gateway compliance (Razorpay & Cashfree), transparent INR/USD pricing, and digital fulfillment details.',
+    desc: 'Official legal entity, Gujarat India physical address, payment gateway status (Global & India Gateways Coming Soon), transparent INR/USD pricing, and digital fulfillment details.',
     badge: 'Merchant Profile'
   },
   {

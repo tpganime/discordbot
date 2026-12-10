@@ -246,7 +246,7 @@ export const ContactPage = () => {
                       className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-base placeholder:text-white/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     />
                     <p id="contact-id-help" className="text-xs text-white/45">
-                      Helps us trace subscription slots, Patreon claims, or Razorpay / Cashfree order IDs faster.
+                      Helps us trace subscription slots, trial claims, or payment order references faster.
                     </p>
                   </div>
 

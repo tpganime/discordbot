@@ -60,7 +60,7 @@ export const NukeGuard = () => {
             <Typography variant="h2" weight="black" className="mb-6 text-3xl sm:text-5xl font-display tracking-[-0.03em] text-white">
               Enterprise <span className="bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">Nuke Guard</span> Shield
             </Typography>
-            <Typography variant="lead" className="mb-10 text-white/65 text-base sm:text-lg leading-relaxed">
+            <Typography variant="lead" className="mb-10 text-white/80 text-base sm:text-lg leading-relaxed">
               Never worry about rogue administrators or compromised tokens again. Fusion's Nuke Guard provides automated zero-latency role stripping and instant one-click disaster reconstruction.
             </Typography>
 
@@ -70,8 +70,8 @@ export const NukeGuard = () => {
                   <div className={`w-10 h-10 rounded-xl ${feature.bg} border flex items-center justify-center mb-3 shadow-sm`}>
                     <feature.icon className={`w-5 h-5 ${feature.color}`} />
                   </div>
-                  <Typography variant="h4" weight="bold" className="text-white text-[15px] mb-1 tracking-tight">{feature.title}</Typography>
-                  <Typography variant="caption" className="text-white/60 text-xs leading-relaxed">
+                  <Typography variant="h3" weight="bold" className="text-white text-[15px] sm:text-base mb-1 tracking-tight">{feature.title}</Typography>
+                  <Typography variant="caption" className="text-white/75 text-xs leading-relaxed">
                     {feature.description}
                   </Typography>
                 </div>
@@ -93,7 +93,7 @@ export const NukeGuard = () => {
                     <ShieldAlert className="w-5 h-5 text-[#0A84FF]" />
                   </div>
                   <div>
-                    <Typography variant="h4" weight="bold" className="text-white text-base tracking-tight">Nuke Guard</Typography>
+                    <Typography variant="h3" weight="bold" className="text-white text-base tracking-tight">{'Nuke Guard'}</Typography>
                     <Typography variant="small" className="text-[#30D158] font-bold text-[10px] tracking-wider">ACTIVE &amp; MONITORING</Typography>
                   </div>
                 </div>

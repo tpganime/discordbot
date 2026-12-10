@@ -25,9 +25,9 @@ export const Nav = () => {
       }
       setIsBotOnline(false);
     };
-    checkStatus();
+    const timer = setTimeout(checkStatus, 150);
     const interval = setInterval(checkStatus, 30000);
-    return () => clearInterval(interval);
+    return () => { clearTimeout(timer); clearInterval(interval); };
   }, []);
   
   const navBg = useTransform(
@@ -51,13 +51,13 @@ export const Nav = () => {
   return (
     <motion.nav
       style={{ backgroundColor: navBg, backdropFilter: navBlur, borderColor: navBorder }}
-      className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-[78rem] rounded-full border shadow-[0_12px_40px_-10px_rgba(0,0,0,0.7)] transition-all duration-300"
+      className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-[78rem] rounded-full border shadow-[0_12px_40px_-10px_rgba(0,0,0,0.7)]"
     >
       <div className="h-[54px] px-4 lg:px-5 flex items-center justify-between gap-2 w-full">
           <div className="flex items-center gap-2.5 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-xl overflow-hidden border border-white/15 shadow-sm group-hover:scale-105 transition-transform duration-200">
-                <img src={LOGO_URL} alt="Fusion Bot" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                <img src={LOGO_URL} alt="Fusion Bot" width="32" height="32" loading="eager" decoding="async" className="w-full h-full object-cover" />
               </div>
               <span className="font-display text-[15px] xl:text-[17px] font-bold tracking-[-0.02em] text-white whitespace-nowrap">{APP_NAME}</span>
             </Link>

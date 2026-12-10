@@ -75,16 +75,16 @@ export const Commands = () => {
                 <div className={`w-10 h-10 rounded-xl ${category.bg} border flex items-center justify-center shadow-sm`}>
                   <category.icon className={`w-5 h-5 ${category.color}`} />
                 </div>
-                <Typography variant="h4" weight="bold" className="text-white text-base tracking-tight">{category.name}</Typography>
+                <Typography variant="h3" weight="bold" className="text-white text-base tracking-tight">{category.name}</Typography>
               </div>
 
               <div className="space-y-3.5">
                 {category.commands.map((cmd, j) => (
-                  <div key={j} className="p-4.5 rounded-[20px] bg-[#141418]/65 border border-white/8 hover:border-white/20 transition-all duration-200 backdrop-blur-xl shadow-sm">
-                    <Typography variant="h4" weight="bold" className="text-[#0A84FF] mb-1 font-mono text-[13.5px] tracking-tight">
+                  <div key={j} className="p-4.5 rounded-[20px] bg-[#141418]/65 border border-white/8 hover:border-white/20 transition-transform duration-200 backdrop-blur-xl shadow-sm">
+                    <Typography variant="h4" weight="bold" className="text-[#52adff] mb-1 font-mono text-[13.5px] tracking-tight">
                       {cmd.name}
                     </Typography>
-                    <Typography variant="caption" className="text-white/65 text-xs leading-relaxed">
+                    <Typography variant="caption" className="text-white/75 text-xs leading-relaxed">
                       {cmd.description}
                     </Typography>
                   </div>

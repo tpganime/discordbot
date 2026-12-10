@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Nav } from './components/Nav';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -7,18 +7,19 @@ import { Features } from './components/Features';
 import { AIConsole } from './components/AIConsole';
 import { NukeGuard } from './components/NukeGuard';
 import { Footer } from './components/Footer';
-import { CommandsPage } from './pages/CommandsPage';
-import { PrivacyPage } from './pages/PrivacyPage';
-import { TermsPage } from './pages/TermsPage';
-import { UpdatesPage } from './pages/UpdatesPage';
-import { StatusPage } from './pages/StatusPage';
-import { InsiderPage } from './pages/InsiderPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { CustomCursor } from './components/CustomCursor';
 import { ComparisonTable } from './components/ComparisonTable';
 import { FAQSection } from './components/FAQSection';
 import { WinterFrostEffect } from './components/WinterFrostEffect';
+
+const CommandsPage = lazy(() => import('./pages/CommandsPage').then((m) => ({ default: m.CommandsPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
+const UpdatesPage = lazy(() => import('./pages/UpdatesPage').then((m) => ({ default: m.UpdatesPage })));
+const StatusPage = lazy(() => import('./pages/StatusPage').then((m) => ({ default: m.StatusPage })));
+const InsiderPage = lazy(() => import('./pages/InsiderPage').then((m) => ({ default: m.InsiderPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const CustomCursor = lazy(() => import('./components/CustomCursor').then((m) => ({ default: m.CustomCursor })));
 import {
   DISCORD_INVITE_URL,
   TEMPLATES_ENABLED,
@@ -28,7 +29,8 @@ import {
   DOCS_PRIVACY_URL,
   DOCS_NOTICE_URL,
   DOCS_REFUND_URL,
-  DOCS_SHIPPING_URL
+  DOCS_SHIPPING_URL,
+  PREMIUM_URL
 } from './constants';
 
 const ExternalRedirect = ({ to }: { to: string }) => {
@@ -129,10 +131,13 @@ const App = () => {
         </div>
 
         <div className="relative z-10">
-          <CustomCursor />
+          <Suspense fallback={null}>
+            <CustomCursor />
+          </Suspense>
           <WinterFrostEffect />
           <Nav />
-          <Routes>
+          <Suspense fallback={<div className="min-h-screen bg-black" />}>
+            <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/insider" element={<InsiderPage />} />
             <Route path="/insider-program" element={<InsiderPage />} />
@@ -150,6 +155,8 @@ const App = () => {
             <Route path="/terms-of-service" element={<ExternalRedirect to={DOCS_TERMS_URL} />} />
             <Route path="/notice" element={<ExternalRedirect to={DOCS_NOTICE_URL} />} />
             <Route path="/docs" element={<ExternalRedirect to={DOCS_URL} />} />
+            <Route path="/premium" element={<ExternalRedirect to={PREMIUM_URL} />} />
+            <Route path="/pricing" element={<ExternalRedirect to={PREMIUM_URL} />} />
             <Route path="/templates" element={TEMPLATES_ENABLED ? <ExternalRedirect to={TEMPLATES_URL} /> : <HomePage />} />
             <Route path="/developers" element={<ExternalRedirect to="https://docs.fusionhub.in/discord-bot/api" />} />
             <Route path="/refund" element={<ExternalRedirect to={DOCS_REFUND_URL} />} />
@@ -174,6 +181,7 @@ const App = () => {
             <Route path="/invite/qlynk" element={<PartnerRedirect code="qlynk" />} />
             <Route path="/join/qlynk" element={<PartnerRedirect code="qlynk" />} />
           </Routes>
+          </Suspense>
           <Footer />
         </div>
       </div>

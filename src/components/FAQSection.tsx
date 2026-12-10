@@ -21,6 +21,10 @@ const faqs: FAQItem[] = [
     answer: 'Yes, Fusion Bot provides a 100% free core tier that includes Nuke Guard disaster recovery, Google Drive backups, basic automod filters, and support ticketing with no credit card required. Server owners can upgrade to a premium server pass for advanced custom branding and increased backup frequencies.',
   },
   {
+    question: 'Which payment methods are supported for Fusion Bot Premium?',
+    answer: 'All paid payment gateways — Global Membership Checkout ($3/mo Starter · $5/mo Pro), India Payment Gateway (INR / UPI / Cards: ₹79/mo Starter · ₹149/mo Pro), and US / Global Direct Payment Gateway (Cards / Wallets) — are currently marked Coming Soon. Logged-in Discord users can evaluate Premium immediately at panel.fusionhub.in/premium using code FUSIONBOT for a 1-Month Free Trial (1 Server Access).',
+  },
+  {
     question: 'How does Fusion Bot protect against server nukers and rogue admins?',
     answer: 'Fusion Bot continuously monitors the Discord audit log. When an unauthorized user or compromised admin account triggers rapid channel deletions or mass bans, the bot instantly strips their administrative roles in zero milliseconds and alerts the server owner, allowing full recovery with /nukerestore.',
   },
@@ -99,12 +103,12 @@ export const FAQSection = () => {
         </div>
 
         <div className="mt-14 text-center">
-          <p className="text-sm text-white/50 mb-4 tracking-tight">
+          <p className="text-sm text-white/75 mb-4 tracking-tight">
             Ready to secure and elevate your Discord community?
           </p>
           <a
             href={DISCORD_INVITE_URL}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-black font-semibold text-sm transition-all shadow-[0_4px_20px_rgba(255,255,255,0.18)] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-black font-semibold text-sm transition-transform shadow-[0_4px_20px_rgba(255,255,255,0.18)] active:scale-[0.98] cursor-pointer"
           >
             Add Fusion Bot Free Today
             <ArrowRight className="w-4 h-4 ml-0.5" />

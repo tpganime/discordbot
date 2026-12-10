@@ -3,7 +3,8 @@ import { Container } from './ui/Container';
 import { Section } from './ui/Section';
 import { Typography } from './ui/Typography';
 import { Badge } from './ui/Badge';
-import { Check, X, Shield, Zap, Sparkles } from 'lucide-react';
+import { Check, X, Shield, Zap, Sparkles, Clock } from 'lucide-react';
+import { ENABLE_INDIA_PG, ENABLE_GLOBAL_DIRECT_PG, ENABLE_PATREON, PREMIUM_URL } from '../constants';
 
 interface ComparisonRow {
   feature: string;
@@ -105,22 +106,22 @@ export const ComparisonTable = () => {
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b border-white/10 bg-white/[0.02]">
-                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-white/50">Feature Capability</th>
-                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-[#0A84FF] bg-[#0A84FF]/[0.08] border-x border-white/10">
+                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-white/80">Feature Capability</th>
+                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-[#52adff] bg-[#0A84FF]/[0.08] border-x border-white/10">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#0A84FF]" />
+                    <Sparkles className="w-4 h-4 text-[#52adff]" />
                     Fusion Bot (Recommended)
                   </div>
                 </th>
-                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-white/50">Generic / Legacy Bots</th>
+                <th className="py-5 px-6 text-xs font-semibold uppercase tracking-wider text-white/80">Generic / Legacy Bots</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/6 text-sm">
               {comparisonData.map((row, idx) => (
-                <tr key={idx} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-5 px-6 font-medium text-white/90">
+                <tr key={idx} className="hover:bg-white/[0.02]">
+                  <td className="py-5 px-6 font-medium text-white/95">
                     <div className="font-semibold tracking-tight">{row.feature}</div>
-                    <span className="text-[11px] text-white/45 tracking-wide uppercase">{row.category}</span>
+                    <span className="text-[11px] text-white/75 tracking-wide uppercase">{row.category}</span>
                   </td>
                   <td className="py-5 px-6 bg-[#0A84FF]/[0.03] border-x border-white/10">
                     <div className="flex items-start gap-3">
@@ -130,7 +131,7 @@ export const ComparisonTable = () => {
                       <span className="text-white font-semibold text-xs sm:text-[13.5px] leading-snug">{row.fusionBot.text}</span>
                     </div>
                   </td>
-                  <td className="py-5 px-6 text-white/55 text-xs sm:text-[13.5px] leading-snug">
+                  <td className="py-5 px-6 text-white/75 text-xs sm:text-[13.5px] leading-snug">
                     <div className="flex items-start gap-3">
                       <div className="w-5 h-5 rounded-full bg-[#FF453A]/15 border border-[#FF453A]/30 text-[#FF453A] flex items-center justify-center shrink-0 mt-0.5">
                         <X className="w-3.5 h-3.5" />
@@ -144,14 +145,14 @@ export const ComparisonTable = () => {
           </table>
         </div>
 
-        {/* Transparent Subscription Plans Table for Razorpay / Cashfree Merchant Compliance */}
+        {/* Transparent Subscription Plans Table */}
         <div className="mt-14 space-y-5">
           <div className="text-center">
             <h3 id="pricing-table-heading" className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
               Transparent Subscription Plans (INR &amp; USD)
             </h3>
-            <p className="text-xs sm:text-sm text-white/60 mt-1.5 max-w-2xl mx-auto">
-              INR billing (Razorpay &amp; Cashfree) is currently marked <strong className="text-amber-300">Payment Gateway in Review (Coming Soon)</strong>. USD Patreon plans and logged-in 1-Server Free Trials (coupon <code className="text-blue-300">FUSIONBOT</code>) are active.
+            <p className="text-xs sm:text-sm text-white/70 mt-2 max-w-2xl mx-auto">
+              All paid subscription payment gateways — Global Membership Checkout, India Payment Gateway (INR / UPI / Cards), and US / Global Direct Payment Gateway — are currently coming soon. Logged-in Discord users can claim 1-Server Free Trials (coupon <code className="text-blue-300">FUSIONBOT</code>).
             </p>
           </div>
 
@@ -164,10 +165,10 @@ export const ComparisonTable = () => {
             <table className="w-full text-left border-collapse min-w-[660px]">
               <caption className="sr-only">Fusion Bot published INR and USD subscription tiers and fulfillment status</caption>
               <thead>
-                <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-white/60">
+                <tr className="border-b border-white/10 bg-white/[0.03] text-xs uppercase tracking-wider text-white/80">
                   <th scope="col" className="py-4 px-6">Plan Tier</th>
-                  <th scope="col" className="py-4 px-6">INR Pricing (India)</th>
-                  <th scope="col" className="py-4 px-6">USD Pricing (Global Patreon)</th>
+                  <th scope="col" className="py-4 px-6">INR Pricing (India PG — Coming Soon)</th>
+                  <th scope="col" className="py-4 px-6">USD Pricing (Global — Coming Soon)</th>
                   <th scope="col" className="py-4 px-6">Server Slots &amp; Delivery</th>
                   <th scope="col" className="py-4 px-6">Checkout Status</th>
                 </tr>
@@ -185,17 +186,106 @@ export const ComparisonTable = () => {
                   <td className="py-4 px-6">₹79/month (₹759/year)</td>
                   <td className="py-4 px-6">$3/month</td>
                   <td className="py-4 px-6">1 Server Access • &lt;5m Digital Sync</td>
-                  <td className="py-4 px-6 text-amber-300 font-medium">INR: Coming Soon (Gateway in Review) • USD: Active</td>
+                  <td className="py-4 px-6 text-amber-300 font-medium">Global &amp; Direct PG: Coming Soon • 1-Server Free Trial Active</td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-4 px-6 font-semibold text-white">Pro Server Plan</th>
                   <td className="py-4 px-6">₹149/month (₹1,429/year)</td>
                   <td className="py-4 px-6">$5/month</td>
                   <td className="py-4 px-6">3 Servers (1 Server for Free Trials)</td>
-                  <td className="py-4 px-6 text-amber-300 font-medium">INR: Coming Soon (Gateway in Review) • USD: Active</td>
+                  <td className="py-4 px-6 text-amber-300 font-medium">Global &amp; Direct PG: Coming Soon • 1-Server Free Trial Active</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            {ENABLE_PATREON ? (
+              <a
+                href={PREMIUM_URL}
+                className="p-4 rounded-2xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 transition flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-bold text-white">Global Membership Checkout</div>
+                  <div className="text-[11px] text-white/75 mt-0.5">Starter ($3/mo) &amp; Pro ($5/mo)</div>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 shrink-0">
+                  Active
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="p-4 rounded-2xl border border-white/15 bg-white/[0.04] cursor-not-allowed flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-white/90">Global Membership Checkout (Cards / PayPal)</div>
+                  <div className="text-[11px] text-white/75 mt-0.5">Starter ($3/mo) &amp; Pro ($5/mo) • Launching shortly</div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-200 border border-amber-500/35 shrink-0">
+                  <Clock className="w-3 h-3" /> Coming Soon
+                </span>
+              </button>
+            )}
+
+            {ENABLE_INDIA_PG ? (
+              <a
+                href={PREMIUM_URL}
+                className="p-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 transition flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-bold text-white">India Payment Gateway (INR / UPI / Cards)</div>
+                  <div className="text-[11px] text-white/80 mt-0.5">UPI, Cards &amp; NetBanking active</div>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-200 border border-emerald-500/35 shrink-0">
+                  Active
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="p-4 rounded-2xl border border-white/15 bg-white/[0.04] cursor-not-allowed flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-white/90">India Payment Gateway (INR / UPI / Cards)</div>
+                  <div className="text-[11px] text-white/75 mt-0.5">UPI, NetBanking &amp; Domestic Cards (₹79 / ₹149)</div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-200 border border-amber-500/35 shrink-0">
+                  <Clock className="w-3 h-3" /> Coming Soon
+                </span>
+              </button>
+            )}
+
+            {ENABLE_GLOBAL_DIRECT_PG ? (
+              <a
+                href={PREMIUM_URL}
+                className="p-4 rounded-2xl border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 transition flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-bold text-white">US / Global Direct Payment Gateway (Cards / Wallets)</div>
+                  <div className="text-[11px] text-white/80 mt-0.5">Direct international Card &amp; Wallet checkout</div>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-200 border border-emerald-500/35 shrink-0">
+                  Active
+                </span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="p-4 rounded-2xl border border-white/15 bg-white/[0.04] cursor-not-allowed flex items-center justify-between gap-3 text-left"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-white/90">US / Global Direct Payment Gateway (Cards / Wallets)</div>
+                  <div className="text-[11px] text-white/75 mt-0.5">Direct Card &amp; Wallet checkout launching soon</div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-200 border border-amber-500/35 shrink-0">
+                  <Clock className="w-3 h-3" /> Coming Soon
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </Container>

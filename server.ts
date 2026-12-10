@@ -203,8 +203,7 @@ app.get('/api/stats', async (req, res) => {
     return res.json({ ...cachedServerStats, cached: true });
   }
   const endpoints = [
-    'https://panel.fusionhub.in/api/stats',
-    'http://13.218.220.128/api/stats'
+    'https://panel.fusionhub.in/api/stats'
   ];
   for (const url of endpoints) {
     try {

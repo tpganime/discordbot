@@ -15,10 +15,10 @@ export const Typography = ({ variant = 'p', weight = 'normal', align = 'left', c
     h2: 'font-display text-2xl sm:text-3xl md:text-4xl tracking-[-0.028em] leading-[1.18] text-white',
     h3: 'font-display text-xl sm:text-2xl tracking-[-0.022em] leading-snug text-white',
     h4: 'font-display text-lg sm:text-xl tracking-[-0.018em] leading-snug text-white',
-    p: 'text-[15px] sm:text-base leading-relaxed text-white/65 tracking-[-0.01em]',
-    lead: 'text-base sm:text-lg leading-relaxed text-white/80 tracking-[-0.012em]',
-    small: 'text-xs font-semibold uppercase tracking-[0.06em] text-white/50',
-    caption: 'text-xs leading-normal text-white/45 tracking-tight',
+    p: 'text-[15px] sm:text-base leading-relaxed text-white/80 tracking-[-0.01em]',
+    lead: 'text-base sm:text-lg leading-relaxed text-white/85 tracking-[-0.012em]',
+    small: 'text-xs font-semibold uppercase tracking-[0.06em] text-white/75',
+    caption: 'text-xs leading-normal text-white/75 tracking-tight',
   };
 
   const weights = {

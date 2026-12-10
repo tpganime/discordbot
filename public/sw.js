@@ -2,7 +2,7 @@
 // 🚀 FUSIONHUB MOBILE FULL-WEBSITE PWA CACHE WORKER
 // ==========================================
 
-const CACHE_NAME = 'fusionhub-v4';
+const CACHE_NAME = 'fusionhub-v5';
 
 // Core routes and assets to cache immediately (only same-origin valid routes)
 const PRECACHE_URLS = [
@@ -11,7 +11,7 @@ const PRECACHE_URLS = [
   '/status',
   '/updates',
   '/index.html',
-  'https://i.ibb.co/vC79Nthr/Whats-App-Image-2026-03-23-at-6-49-47-PM.jpg'
+  '/logo-64.webp'
 ];
 
 // Install: Pre-cache full application shell and critical routes

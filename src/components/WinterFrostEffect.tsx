@@ -127,9 +127,6 @@ export const WinterFrostEffect: React.FC = () => {
       }
     };
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
     const drawCrystal = (f: Flake) => {
       ctx.save();
       ctx.translate(f.x, f.y);
@@ -187,10 +184,28 @@ export const WinterFrostEffect: React.FC = () => {
       lastTime = performance.now();
     };
     document.addEventListener('visibilitychange', onVisibility);
-    rafId = requestAnimationFrame(tick);
+    let cancelled = false;
+    let idleId = 0;
+    const startLoop = () => {
+      if (cancelled) return;
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) {
+      idleId = ric(startLoop, { timeout: 300 });
+    } else {
+      idleId = window.setTimeout(startLoop, 80);
+    }
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
+      const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (ric && cic) cic(idleId);
+      else clearTimeout(idleId);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
     };

@@ -139,7 +139,7 @@ export const AIConsole = () => {
             <Typography variant="h2" weight="bold" className="mb-6 tracking-[-0.03em]">
               Interactive <span className="text-blue-500">AI Console</span>
             </Typography>
-            <Typography variant="lead" className="mb-8 text-white/60 text-base sm:text-lg tracking-[-0.012em]">
+            <Typography variant="lead" className="mb-8 text-white/80 text-base sm:text-lg tracking-[-0.012em]">
               Test Fusion's natural conversational AI live in your browser. Powered by high-speed neural language models.
             </Typography>
 
@@ -154,14 +154,14 @@ export const AIConsole = () => {
                     <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                   </div>
                   <div>
-                    <Typography variant="h4" weight="bold" className="mb-0.5 text-sm text-white tracking-tight">{item.title}</Typography>
-                    <Typography variant="p" className="text-xs text-white/50 tracking-tight">{item.desc}</Typography>
+                    <Typography variant="h3" weight="bold" className="mb-0.5 text-sm sm:text-base text-white tracking-tight">{item.title}</Typography>
+                    <Typography variant="p" className="text-xs text-white/75 tracking-tight">{item.desc}</Typography>
                   </div>
                 </Flex>
               ))}
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-xs text-white/60 tracking-tight">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-xs text-white/80 tracking-tight">
               <Clock className="w-3.5 h-3.5 text-blue-400" />
               <span>Daily Test Quota: <strong className="text-white">{remainingMessages}/{DAILY_MAX_MESSAGES} messages</strong> remaining today</span>
             </div>
@@ -185,13 +185,13 @@ export const AIConsole = () => {
                       <div className="w-3 h-3 rounded-full bg-[#FF9F0A]" />
                       <div className="w-3 h-3 rounded-full bg-[#30D158]" />
                     </div>
-                    <Typography variant="small" weight="bold" className="text-white/40 ml-2 font-mono text-xs tracking-tight">fusion-console.sh • SUNDAY 5.1</Typography>
+                    <Typography variant="small" weight="bold" className="text-white/75 ml-2 font-mono text-xs tracking-tight">fusion-console.sh • SUNDAY 5.1</Typography>
                   </Flex>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20 font-semibold">
+                    <span className="text-[11px] font-mono text-blue-300 bg-blue-500/10 px-2.5 py-0.5 rounded-full border border-blue-500/20 font-semibold">
                       {remainingMessages} left
                     </span>
-                    <Terminal className="w-4 h-4 text-white/40" />
+                    <Terminal className="w-4 h-4 text-white/75" aria-hidden="true" />
                   </div>
                 </Flex>
 
@@ -248,22 +248,25 @@ export const AIConsole = () => {
 
                 {/* Console Input Area */}
                 <form onSubmit={handleSendMessage} className="mt-4 pt-4 border-t border-white/5">
-                  <div className="bg-white/[0.06] rounded-full px-4 py-2 flex items-center gap-3 border border-white/10 focus-within:border-blue-500/60 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all shadow-inner">
-                    <Typography variant="small" className="text-blue-400 font-mono font-bold text-xs">$</Typography>
+                  <div className="bg-white/[0.06] rounded-full px-4 py-2 flex items-center gap-3 border border-white/10 focus-within:border-blue-500/60 focus-within:ring-2 focus-within:ring-blue-500/20 shadow-inner">
+                    <Typography variant="small" className="text-blue-300 font-mono font-bold text-xs">$</Typography>
                     <input
                       type="text"
                       value={inputValue}
                       onChange={(e) => setInputValue(e.target.value)}
+                      aria-label="Ask Fusion AI a question"
                       placeholder={remainingMessages <= 0 ? "Daily limit reached (10/10)" : isTyping ? "Fusion is thinking..." : "Enter message or question..."}
                       disabled={isTyping || remainingMessages <= 0}
-                      className="flex-1 bg-transparent border-none outline-none text-xs font-mono text-white placeholder:text-white/30 disabled:opacity-40"
+                      className="flex-1 bg-transparent border-none outline-none text-xs font-mono text-white placeholder:text-white/60 disabled:opacity-40"
                     />
                     <button 
                       type="submit" 
+                      aria-label="Send message to Sunday AI"
+                      title="Send message"
                       disabled={!inputValue.trim() || isTyping || remainingMessages <= 0}
-                      className="p-1 hover:text-blue-400 transition-colors disabled:opacity-0 text-white/50"
+                      className="p-1.5 hover:text-blue-400 transition-opacity disabled:opacity-0 text-white/80"
                     >
-                      <Send className="w-3.5 h-3.5" />
+                      <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </form>

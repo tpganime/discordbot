@@ -62,9 +62,9 @@ export const Hero = () => {
       }
     };
 
-    fetchLiveStats();
+    const timer = setTimeout(fetchLiveStats, 100);
     const interval = setInterval(fetchLiveStats, 30000);
-    return () => clearInterval(interval);
+    return () => { clearTimeout(timer); clearInterval(interval); };
   }, []);
 
   // Scroll animations for desktop
@@ -106,11 +106,7 @@ export const Hero = () => {
       <Container size="xl" className="relative z-10" ref={containerRef} onMouseMove={handleMouseMove} onMouseLeave={resetTilt}>
         <Flex direction="col" gap={8} className="text-center" style={!isMobile ? { transform: 'perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))', transition: 'transform 0.15s ease-out' } : undefined}>
           
-          <motion.div
-            initial={!isMobile ? { opacity: 0, y: 16 } : { opacity: 1 }}
-            animate={!isMobile ? { opacity: 1, y: 0 } : { opacity: 1 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div>
             {/* Live Real-Time Status Pill */}
             <Link 
               to="/status" 
@@ -127,13 +123,13 @@ export const Hero = () => {
                 </span>
               </div>
               <span className="text-white/20">•</span>
-              <div className={`flex items-center gap-1.5 text-xs font-mono ${stats.online ? 'text-[#0A84FF]' : 'text-rose-400'}`}>
+              <div className={`flex items-center gap-1.5 text-xs font-mono ${stats.online ? 'text-[#52adff]' : 'text-rose-400'}`}>
                 <Wifi className="w-3 h-3" />
                 <span>{stats.online ? `${stats.ping}ms Ping` : '0ms'}</span>
               </div>
-              <span className="text-white/20 hidden sm:inline">•</span>
+              <span className="text-white/30 hidden sm:inline">•</span>
               <span className={`text-[11px] font-medium hidden sm:inline flex items-center gap-1 ${
-                stats.online ? 'text-white/50 group-hover:text-white/80' : 'text-rose-400/80'
+                stats.online ? 'text-white/80 group-hover:text-white' : 'text-rose-300'
               }`}>
                 View Status <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
@@ -142,42 +138,53 @@ export const Hero = () => {
             <Typography variant="h1" weight="black" className="mb-5 max-w-4xl mx-auto tracking-[-0.038em]">
               Complete Discord Bot for <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-white">Server Security</span> &amp; Cloud Backups
             </Typography>
-            <Typography variant="lead" className="max-w-2xl mx-auto mb-9 text-white/65 leading-relaxed text-[15px] sm:text-lg">
+            <Typography variant="lead" className="max-w-2xl mx-auto mb-9 text-white/80 leading-relaxed text-[15px] sm:text-lg">
               Protect and scale your Discord community with zero-latency Nuke Guard, automated 24h Google Drive server backups, and smart bilingual AI moderation.
             </Typography>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={!isMobile ? { opacity: 0, scale: 0.96 } : { opacity: 1 }}
-            animate={!isMobile ? { opacity: 1, scale: 1 } : { opacity: 1 }}
-            transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Flex gap={3.5} justify="center" className="flex-col sm:flex-row max-w-md mx-auto">
-              <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8" onClick={() => window.open(DISCORD_INVITE_URL)}>
-                Add to Discord
-                <Zap className="w-4 h-4 ml-2 fill-current" />
-              </Button>
-              <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8" onClick={() => window.location.href = DASHBOARD_URL}>
-                Open Dashboard
-                <LayoutDashboard className="w-4 h-4 ml-2" />
-              </Button>
-            </Flex>
-          </motion.div>
+          {isMobile ? (
+            <div>
+              <Flex gap={3.5} justify="center" className="flex-col sm:flex-row max-w-md mx-auto">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8" onClick={() => window.open(DISCORD_INVITE_URL)}>
+                  Add to Discord
+                  <Zap className="w-4 h-4 ml-2 fill-current" />
+                </Button>
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8" onClick={() => window.location.href = DASHBOARD_URL}>
+                  Open Dashboard
+                  <LayoutDashboard className="w-4 h-4 ml-2" />
+                </Button>
+              </Flex>
+            </div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Flex gap={3.5} justify="center" className="flex-col sm:flex-row max-w-md mx-auto">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8" onClick={() => window.open(DISCORD_INVITE_URL)}>
+                  Add to Discord
+                  <Zap className="w-4 h-4 ml-2 fill-current" />
+                </Button>
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8" onClick={() => window.location.href = DASHBOARD_URL}>
+                  Open Dashboard
+                  <LayoutDashboard className="w-4 h-4 ml-2" />
+                </Button>
+              </Flex>
+            </motion.div>
+          )}
 
           {/* Real-time Live Stats Bento Tiles */}
-          <motion.div
-            initial={!isMobile ? { opacity: 0, y: 30 } : { opacity: 1 }}
-            animate={!isMobile ? { opacity: 1, y: 0 } : { opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 w-full max-w-4xl mx-auto"
-          >
+          {(() => {
+            const statsGrid = (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 p-5 sm:p-7 rounded-[32px] bg-[#121216]/65 border border-white/10 backdrop-blur-2xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.1)]">
               {[
                 { 
                   label: 'SERVERS MANAGED', 
                   value: stats.servers.toLocaleString(), 
                   icon: Shield, 
-                  color: 'text-[#0A84FF]', 
+                  color: 'text-[#52adff]', 
                   badgeBg: 'bg-[#0A84FF]/12 border-[#0A84FF]/25' 
                 },
                 { 
@@ -204,21 +211,34 @@ export const Hero = () => {
               ].map((stat, i) => (
                 <div 
                   key={i} 
-                  className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-all duration-200 group/tile text-center"
+                  className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-transform duration-200 group/tile text-center"
                 >
                   <div className={`w-10 h-10 rounded-xl ${stat.badgeBg} border flex items-center justify-center mx-auto mb-2.5 group-hover/tile:scale-105 transition-transform duration-200`}>
                     <stat.icon className={`w-5 h-5 ${stat.color}`} />
                   </div>
-                  <Typography variant="h3" weight="bold" className="mb-0.5 text-xl sm:text-2xl text-white font-display tracking-tight">
+                  <div className="mb-0.5 text-xl sm:text-2xl text-white font-display font-bold tracking-tight leading-snug text-center">
                     <Counter value={stat.value} />
-                  </Typography>
-                  <Typography variant="small" className="text-white/45 text-[10px] font-semibold tracking-wider">
+                  </div>
+                  <Typography variant="small" className="text-white/75 text-[10px] font-semibold tracking-wider text-center">
                     {stat.label}
                   </Typography>
                 </div>
               ))}
             </div>
-          </motion.div>
+            );
+            return isMobile ? (
+              <div className="mt-14 w-full max-w-4xl mx-auto">{statsGrid}</div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-14 w-full max-w-4xl mx-auto"
+              >
+                {statsGrid}
+              </motion.div>
+            );
+          })()}
         </Flex>
       </Container>
     </Section>

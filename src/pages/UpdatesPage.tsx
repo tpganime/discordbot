@@ -14,14 +14,14 @@ const updates = [
     version: 'v4.2.0',
     date: 'December 4, 2026 at 09:00 AM UTC',
     title: 'Compliance Policies Update, Page-Specific Link Previews & Trial Safeguards',
-    description: 'Updated Terms of Service, Privacy Policy, Refund Policy, and Digital Delivery Policy (Last Updated: December 4, 2026; Effective Date: December 7, 2026) to meet Razorpay and Cashfree RBI payment gateway standards, added dynamic per-page OG preview cards across every Fusion Hub URL, and enforced strict 1-Server Access limits, login requirements, and multi-tier rate limiting on free trials.',
+    description: 'Updated Terms of Service, Privacy Policy, Refund Policy, and Digital Delivery Policy (Last Updated: December 4, 2026; Effective Date: December 7, 2026) for payment gateway compliance readiness, added dynamic per-page OG preview cards across every Fusion Hub URL, and enforced strict 1-Server Access limits, login requirements, and multi-tier rate limiting on free trials.',
     type: 'Major',
     icon: ShieldCheck,
     color: 'text-blue-400',
     bg: 'bg-blue-500/10',
     changes: [
       'Dynamic Page-Specific Link Previews: Replaced static generic homepage preview banners with per-route @napi-rs/canvas 1200×630 Open Graph preview cards displaying the exact page title, description, and canonical URL across panel.fusionhub.in, docs.fusionhub.in, and bot.fusionhub.in.',
-      'Payment Gateway Readiness (Razorpay & Cashfree — Payment Gateway in Review): Marked INR Starter (₹79) and Pro (₹149) checkout buttons as Coming Soon with full legal entity (CHAUDHARY TANMAY), Gujarat operating address, phone (+91 7383718802), and 5–7 business day refund policies aligned across all domains.',
+      'Payment Gateway Readiness (All Paid Gateways Coming Soon): Marked Global Membership Checkout, direct India (INR), and US/Global direct checkout buttons as Coming Soon with full legal entity (CHAUDHARY TANMAY), Gujarat operating address, phone (+91 7383718802), and 5–7 business day refund policies aligned across all domains.',
       'Free Trial Security & Rate Limiting: Enforced Discord OAuth login, 1 Server Access cap on all free trials, coupon code isolation (FUSIONBOT vs WELCOME10), and same-IP multi-account detection with multi-tier API rate limits.'
     ]
   },
