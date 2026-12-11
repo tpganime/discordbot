@@ -93,20 +93,20 @@ export const Nav = () => {
             </Link>
           </div>
 
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Button 
               variant="secondary" 
               size="sm" 
-              className="text-xs h-9 px-3 xl:px-3.5 font-semibold whitespace-nowrap"
+              className="text-xs h-9 px-4 font-semibold whitespace-nowrap gap-1.5"
               onClick={() => window.location.href = DASHBOARD_URL}
             >
-              <LayoutDashboard className="w-3.5 h-3.5 mr-1.5" />
+              <LayoutDashboard className="w-3.5 h-3.5" />
               Dashboard
             </Button>
             <Button 
               variant="primary" 
               size="sm" 
-              className="text-xs h-9 px-3.5 xl:px-4 font-semibold whitespace-nowrap" 
+              className="text-xs h-9 px-4 font-semibold whitespace-nowrap" 
               onClick={() => window.open(DISCORD_INVITE_URL)}
             >
               Add to Discord

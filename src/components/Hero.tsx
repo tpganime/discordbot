@@ -145,14 +145,14 @@ export const Hero = () => {
 
           {isMobile ? (
             <div>
-              <Flex gap={3.5} justify="center" className="flex-col sm:flex-row max-w-md mx-auto">
-                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8" onClick={() => window.open(DISCORD_INVITE_URL)}>
+              <Flex gap={4} justify="center" className="flex-col sm:flex-row max-w-lg mx-auto">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8 gap-2" onClick={() => window.open(DISCORD_INVITE_URL)}>
                   Add to Discord
-                  <Zap className="w-4 h-4 ml-2 fill-current" />
+                  <Zap className="w-4 h-4 fill-current" />
                 </Button>
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8" onClick={() => window.location.href = DASHBOARD_URL}>
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8 gap-2" onClick={() => window.location.href = DASHBOARD_URL}>
                   Open Dashboard
-                  <LayoutDashboard className="w-4 h-4 ml-2" />
+                  <LayoutDashboard className="w-4 h-4" />
                 </Button>
               </Flex>
             </div>
@@ -162,14 +162,14 @@ export const Hero = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Flex gap={3.5} justify="center" className="flex-col sm:flex-row max-w-md mx-auto">
-                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8" onClick={() => window.open(DISCORD_INVITE_URL)}>
+              <Flex gap={4} justify="center" className="flex-col sm:flex-row max-w-lg mx-auto">
+                <Button size="lg" variant="primary" className="w-full sm:w-auto font-semibold px-8 gap-2" onClick={() => window.open(DISCORD_INVITE_URL)}>
                   Add to Discord
-                  <Zap className="w-4 h-4 ml-2 fill-current" />
+                  <Zap className="w-4 h-4 fill-current" />
                 </Button>
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8" onClick={() => window.location.href = DASHBOARD_URL}>
+                <Button size="lg" variant="secondary" className="w-full sm:w-auto font-medium px-8 gap-2" onClick={() => window.location.href = DASHBOARD_URL}>
                   Open Dashboard
-                  <LayoutDashboard className="w-4 h-4 ml-2" />
+                  <LayoutDashboard className="w-4 h-4" />
                 </Button>
               </Flex>
             </motion.div>

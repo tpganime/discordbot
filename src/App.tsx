@@ -10,6 +10,7 @@ import { Footer } from './components/Footer';
 import { ComparisonTable } from './components/ComparisonTable';
 import { FAQSection } from './components/FAQSection';
 import { WinterFrostEffect } from './components/WinterFrostEffect';
+import { Loader } from './components/ui/Loader';
 
 const CommandsPage = lazy(() => import('./pages/CommandsPage').then((m) => ({ default: m.CommandsPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
@@ -38,9 +39,9 @@ const ExternalRedirect = ({ to }: { to: string }) => {
     window.location.replace(to);
   }, [to]);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black text-white p-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#090a0f] text-white p-6">
       <div className="text-center space-y-4">
-        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
+        <Loader size="lg" />
         <p className="text-sm text-white/70">Redirecting to <a href={to} className="text-blue-400 underline">{to}</a>...</p>
       </div>
     </div>
@@ -72,9 +73,9 @@ const PartnerRedirect = ({ code }: { code: string }) => {
   }, [code]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black text-white p-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#090a0f] text-white p-6">
       <div className="text-center space-y-4">
-        <div className="w-12 h-12 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto" />
+        <Loader size="lg" />
         <h2 className="text-xl font-bold">Redirecting to Fusion Bot Invite...</h2>
         <p className="text-sm text-white/50">Taking you to Discord authorization.</p>
       </div>
@@ -136,7 +137,7 @@ const App = () => {
           </Suspense>
           <WinterFrostEffect />
           <Nav />
-          <Suspense fallback={<div className="min-h-screen bg-black" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#090a0f] flex items-center justify-center"><Loader size="lg" /></div>}>
             <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/insider" element={<InsiderPage />} />

@@ -1,29 +1,36 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
 interface LoaderProps {
   size?: 'sm' | 'md' | 'lg';
+  label?: string;
   className?: string;
 }
 
-export const Loader = ({ size = 'md', className }: LoaderProps) => {
+export const Loader = ({ size = 'md', label, className }: LoaderProps) => {
   const sizes = {
-    sm: 'w-4 h-4 border-2',
-    md: 'w-8 h-8 border-3',
-    lg: 'w-12 h-12 border-4',
+    sm: 'w-9 h-9',
+    md: 'w-20 h-20',
+    lg: 'w-32 h-32',
   };
 
   return (
-    <div className={cn('flex items-center justify-center', className)}>
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-        className={cn(
-          'rounded-full border-white/10 border-t-blue-600',
-          sizes[size]
-        )}
-      />
+    <div className={cn('flex flex-col items-center justify-center gap-3', className)}>
+      <div className={cn('relative select-none pointer-events-none flex items-center justify-center', sizes[size])}>
+        <picture className="w-full h-full flex items-center justify-center">
+          <source srcSet="/orb-loader.webp" type="image/webp" />
+          <img
+            src="/orb-loader-dark.gif"
+            alt={label || 'Loading'}
+            className="w-full h-full object-contain"
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      {label ? (
+        <span className="text-xs font-medium tracking-wide text-white/60">{label}</span>
+      ) : null}
     </div>
   );
 };
