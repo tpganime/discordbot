@@ -75,7 +75,7 @@ export const Loader = ({
           className="absolute inset-0 w-full h-full pointer-events-none"
         />
         {(label || sublabel) && (
-          <div className="relative z-10 mt-72 text-center px-6 pointer-events-none space-y-1.5">
+          <div className="fixed left-1/2 -translate-x-1/2 bottom-7 sm:bottom-9 z-10 w-full max-w-md text-center px-6 pointer-events-none space-y-1.5">
             {label ? (
               <p className="text-base font-semibold tracking-tight">{label}</p>
             ) : null}
