@@ -2,7 +2,7 @@
 // 🚀 FUSIONHUB MOBILE FULL-WEBSITE PWA CACHE WORKER
 // ==========================================
 
-const CACHE_NAME = 'fusionhub-v6';
+const CACHE_NAME = 'fusionhub-v7';
 
 // Core routes and assets to cache immediately (only same-origin valid routes)
 const PRECACHE_URLS = [

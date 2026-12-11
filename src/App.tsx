@@ -39,12 +39,12 @@ const ExternalRedirect = ({ to }: { to: string }) => {
     window.location.replace(to);
   }, [to]);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#090a0f] text-white p-6">
-      <div className="text-center space-y-4">
-        <Loader size="lg" />
-        <p className="text-sm text-white/70">Redirecting to <a href={to} className="text-blue-400 underline">{to}</a>...</p>
-      </div>
-    </div>
+    <Loader
+      fullscreen
+      theme="dark"
+      label="Redirecting..."
+      sublabel={to}
+    />
   );
 };
 
@@ -73,13 +73,12 @@ const PartnerRedirect = ({ code }: { code: string }) => {
   }, [code]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#090a0f] text-white p-6">
-      <div className="text-center space-y-4">
-        <Loader size="lg" />
-        <h2 className="text-xl font-bold">Redirecting to Fusion Bot Invite...</h2>
-        <p className="text-sm text-white/50">Taking you to Discord authorization.</p>
-      </div>
-    </div>
+    <Loader
+      fullscreen
+      theme="dark"
+      label="Redirecting to Fusion Bot Invite..."
+      sublabel="Taking you to Discord authorization."
+    />
   );
 };
 
@@ -137,7 +136,7 @@ const App = () => {
           </Suspense>
           <WinterFrostEffect />
           <Nav />
-          <Suspense fallback={<div className="min-h-screen bg-[#090a0f] flex items-center justify-center"><Loader size="lg" /></div>}>
+          <Suspense fallback={<Loader fullscreen theme="dark" />}>
             <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/insider" element={<InsiderPage />} />
