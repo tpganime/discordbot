@@ -199,7 +199,7 @@ export const AboutPage = () => {
                     ₹149/mo <span className="text-xs font-normal text-white/50">or $5/mo USD</span>
                   </div>
                   <p className="text-xs text-white/65 leading-relaxed">
-                    3 server license slots, /imagine AI artwork, Model Context Protocol (MCP) automation, and priority resources. INR checkout marked{' '}
+                    3 server license slots, /imagine AI artwork, dual cloud backups, and priority resources. INR checkout marked{' '}
                     <strong className="text-amber-300">Coming Soon</strong>.
                   </p>
                 </div>

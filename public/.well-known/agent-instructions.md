@@ -12,7 +12,6 @@
 ## Developer & Agent Links:
 - OpenAPI 3.1.0 Specification: https://bot.fusionhub.in/openapi.json
 - Full LLM Documentation: https://bot.fusionhub.in/llms-full.txt
-- Model Context Protocol (MCP) Manifest: https://bot.fusionhub.in/.well-known/mcp
 - Developer Portal: https://bot.fusionhub.in/developers
 - Public REST API Base: https://bot.fusionhub.in/api/v1
 - Interactive Documentation: https://bot.fusionhub.in/docs
@@ -25,7 +24,6 @@
 - GET https://bot.fusionhub.in/api/v1/commands — Full catalog of slash and prefix commands
 - GET https://bot.fusionhub.in/api/v1/pricing — Active subscription tiers and slot limits
 - GET https://bot.fusionhub.in/api/v1/tools — Function calling JSON schemas for LLMs
-- POST https://bot.fusionhub.in/api/mcp — Model Context Protocol JSON-RPC 2.0 streamable endpoint
 
 ## Organization & Legal Trust Info:
 - Organization: Fusion Bot (FusionHub)

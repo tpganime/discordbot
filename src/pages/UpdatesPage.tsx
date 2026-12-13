@@ -7,9 +7,6 @@ import {
   ArrowLeft,
   ArrowUp,
   ChevronDown,
-  Server,
-  Brain,
-  Check,
   Zap,
   Hash,
   Volume2,
@@ -87,15 +84,10 @@ const releases: UpdateRelease[] = [
   {
     version: 'v4.0.0',
     date: 'October 29, 2026',
-    title: 'MCP AI Connect, Visual Embed Studio & automation suite',
+    title: 'Visual Embed Studio, Auto Purge & automation suite',
     summary:
-      'Introduced direct Model Context Protocol integration for AI assistants, interactive embed design, scheduled purges, and voice-role linking.',
+      'Introduced interactive embed design, scheduled purges, dynamic voice-role linking, and unlocked Levels & XP across plans.',
     items: [
-      {
-        kind: 'New',
-        lead: 'Model Context Protocol (MCP) AI Connect',
-        text: 'Connect Claude Desktop, Cursor, and Gemini to manage welcome setups, moderation rules, and bot branding with isolated per-server scoped tokens (fmc_live_...).',
-      },
       {
         kind: 'New',
         lead: 'Live Interactive Embed Studio',
@@ -387,7 +379,7 @@ export const UpdatesPage = () => {
                         className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-medium text-[#d4d4d8] hover:text-white hover:bg-white/[0.07] transition cursor-pointer"
                       >
                         <ShieldCheck className="w-3.5 h-3.5 text-[#92c8d2]" aria-hidden="true" />
-                        <span>{showPreviews ? 'Hide' : 'View'} simulated interface previews (5)</span>
+                        <span>{showPreviews ? 'Hide' : 'View'} simulated interface previews (4)</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${showPreviews ? 'rotate-180' : ''}`}
                           aria-hidden="true"
@@ -396,35 +388,6 @@ export const UpdatesPage = () => {
 
                       {showPreviews && (
                         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-                          <div className="rounded-2xl bg-[#090d14] border border-white/10 overflow-hidden md:col-span-2">
-                            <div className="bg-[#0f1420] px-4 py-2.5 border-b border-white/5 flex items-center justify-between text-xs text-white/60">
-                              <span className="font-mono text-[11px] text-white font-semibold flex items-center gap-1.5">
-                                <Server className="w-3 h-3 text-indigo-400" aria-hidden="true" /> Example Community — MCP Connect
-                              </span>
-                              <span className="font-mono text-[10px] text-emerald-400">Active &amp; Isolated</span>
-                            </div>
-                            <div className="p-4 text-xs grid grid-cols-1 lg:grid-cols-2 gap-4">
-                              <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3.5 space-y-2 font-mono text-[11px]">
-                                <div className="font-bold text-white flex items-center gap-1.5">
-                                  <Brain className="w-3.5 h-3.5 text-indigo-400" aria-hidden="true" /> MCP Gateway
-                                </div>
-                                <div className="bg-black/40 p-2 rounded border border-white/5 text-indigo-300 truncate">
-                                  https://panel.fusionhub.in/api/mcp/guild/100000000000000001
-                                </div>
-                                <div className="bg-black/40 p-2 rounded border border-white/5 text-emerald-400">
-                                  fmc_live_•••••••••••••••••••••••••demo
-                                </div>
-                              </div>
-                              <div className="bg-black/40 border border-white/5 rounded-xl p-3.5 space-y-2 text-[11.5px] text-white/80">
-                                <div className="text-emerald-400 font-semibold flex items-center gap-1.5">
-                                  <Check className="w-3.5 h-3.5" aria-hidden="true" /> Execution verified
-                                </div>
-                                <p>• Welcome banner routed to <code className="text-indigo-300">#welcome</code></p>
-                                <p>• Anti-Nuke Shield status: <span className="text-emerald-400">Active</span></p>
-                              </div>
-                            </div>
-                          </div>
-
                           <div className="rounded-2xl bg-[#090d14] border border-white/10 p-4 text-xs space-y-2">
                             <div className="font-mono text-[11px] text-white flex items-center justify-between">
                               <span className="flex items-center gap-1.5"><Sparkles className="w-3 h-3 text-indigo-400" aria-hidden="true" /> Embed Studio</span>

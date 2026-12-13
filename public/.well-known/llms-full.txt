@@ -8,7 +8,6 @@
 - [Interactive Documentation](https://bot.fusionhub.in/docs): Setup guides, FAQs, and API docs
 - [Control Panel](https://panel.fusionhub.in/): Web dashboard for managing Discord servers
 - [OpenAPI 3.1.0 Specification](https://bot.fusionhub.in/openapi.json): REST API specification
-- [Model Context Protocol (MCP) Manifest](https://bot.fusionhub.in/.well-known/mcp): Streamable HTTP MCP definition
 - [Slash Commands Directory](https://bot.fusionhub.in/commands): Native `/` command reference
 - [Service Status](https://bot.fusionhub.in/status): Live gateway telemetry
 - [Updates & Changelog](https://bot.fusionhub.in/updates): Release notes
@@ -30,4 +29,3 @@
 - [GET /api/v1/commands](https://bot.fusionhub.in/api/v1/commands): Full Slash Command listing
 - [GET /api/v1/pricing](https://bot.fusionhub.in/api/v1/pricing): Published Free, Starter, and Pro plans
 - [GET /api/v1/tools](https://bot.fusionhub.in/api/v1/tools): Agent tool schemas
-- [POST /api/mcp](https://bot.fusionhub.in/api/mcp): Streamable HTTP MCP endpoint

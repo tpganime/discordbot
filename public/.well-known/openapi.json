@@ -3,7 +3,7 @@
   "info": {
     "title": "Fusion Bot Public Developer & Agent API",
     "version": "1.0.0",
-    "description": "Comprehensive REST API and Model Context Protocol interface for Fusion Bot.",
+    "description": "Comprehensive REST API interface for Fusion Bot.",
     "contact": {
       "name": "Fusion Bot Support",
       "email": "mail@fusionhub.in",
@@ -39,17 +39,6 @@
         "responses": {
           "200": {
             "description": "Live stats"
-          }
-        }
-      }
-    },
-    "/api/mcp": {
-      "post": {
-        "summary": "Model Context Protocol JSON-RPC",
-        "operationId": "callMcpRpc",
-        "responses": {
-          "200": {
-            "description": "MCP response"
           }
         }
       }

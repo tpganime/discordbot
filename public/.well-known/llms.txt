@@ -7,7 +7,6 @@
 - [Interactive Documentation](https://bot.fusionhub.in/docs): Complete guides, setup tutorials, and FAQ
 - [OpenAPI 3.1.0 Specification](https://bot.fusionhub.in/openapi.json): Machine-readable REST API schema
 - [Full LLM Documentation](https://bot.fusionhub.in/llms-full.txt): Comprehensive context and feature breakdown
-- [Model Context Protocol (MCP) Manifest](https://bot.fusionhub.in/.well-known/mcp): Streamable HTTP MCP endpoint metadata
 - [Developer Portal](https://bot.fusionhub.in/developers): Developer integration guides and REST API reference
 - [OAuth 2.0 Server Metadata](https://bot.fusionhub.in/.well-known/oauth-authorization-server): Authorization metadata for automated agents
 - [Slash Commands Directory](https://bot.fusionhub.in/commands): Complete catalog of native Discord Slash Commands (/)
@@ -29,8 +28,7 @@
 - [Bot Metadata](https://bot.fusionhub.in/api/v1/bot-info): `GET` — Bot identity, verification status, and invite links
 - [Commands API](https://bot.fusionhub.in/api/v1/commands): `GET` — Structured catalog of Slash Commands (/)
 - [Pricing Plans](https://bot.fusionhub.in/api/v1/pricing): `GET` — Active subscription tiers and server slot limits
-- [Function Calling Tools](https://bot.fusionhub.in/api/v1/tools): `GET` — OpenAI/MCP tool JSON schemas
-- [MCP Streamable HTTP](https://bot.fusionhub.in/api/mcp): `POST` — Model Context Protocol JSON-RPC 2.0 endpoint
+- [Function Calling Tools](https://bot.fusionhub.in/api/v1/tools): `GET` — Agent tool JSON schemas
 
 ## Organization & Legal Info
 
