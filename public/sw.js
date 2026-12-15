@@ -2,7 +2,7 @@
 // 🚀 FUSIONHUB MOBILE FULL-WEBSITE PWA CACHE WORKER
 // ==========================================
 
-const CACHE_NAME = 'fusionhub-v7';
+const CACHE_NAME = 'fusionhub-v8';
 
 // Core routes and assets to cache immediately (only same-origin valid routes)
 const PRECACHE_URLS = [
@@ -57,7 +57,8 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.origin === self.location.origin;
 
   // Live API Endpoints: Network first, fallback to cached offline stats
-  if (isSameOrigin && url.pathname.startsWith('/api/')) {
+  const isApiRequest = (isSameOrigin || url.origin === 'https://api.fusionhub.in' || url.origin === 'https://panel.fusionhub.in') && url.pathname.startsWith('/api/');
+  if (isApiRequest) {
     event.respondWith(
       fetch(request, { cache: 'no-store' })
         .then((response) => {

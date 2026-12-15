@@ -90,7 +90,7 @@ export const AIConsole = () => {
     setRemainingMessages(Math.max(0, DAILY_MAX_MESSAGES - newUsed));
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch('https://api.fusionhub.in/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 

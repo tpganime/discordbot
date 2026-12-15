@@ -204,7 +204,7 @@ export const StatusPage = () => {
     if (isManual) setRefreshing(true);
     try {
       const endpoints = [
-        '/api/stats',
+        'https://api.fusionhub.in/api/stats',
         'https://panel.fusionhub.in/api/stats'
       ];
 

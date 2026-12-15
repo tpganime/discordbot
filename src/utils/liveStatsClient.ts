@@ -18,7 +18,7 @@ export async function fetchSharedLiveStats(force = false): Promise<{ data: any; 
   }
 
   inflightPromise = (async () => {
-    const endpoints = ['/api/stats', 'https://panel.fusionhub.in/api/stats'];
+    const endpoints = ['https://api.fusionhub.in/api/stats', 'https://panel.fusionhub.in/api/stats'];
     for (const url of endpoints) {
       try {
         const start = Date.now();
