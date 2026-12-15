@@ -13,6 +13,7 @@ dist/
 .next/
 out/
 build/
+.wrangler/
 
 # Logs
 npm-debug.log*
