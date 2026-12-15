@@ -1,9 +1,13 @@
 User-agent: *
 Allow: /
-Disallow: /api/payment/
-Disallow: /dashboard/*/api/
+Disallow: /api/
 
-# AI Crawlers Allowlist
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
